@@ -72,9 +72,9 @@ button,select,input{font:inherit;color:inherit}
 
 <main class="hub" id="hub">
   <header class="mast">
-    <span class="label">Two devices, one game · version 2.0</span>
+    <span class="label">Two devices, one game · version 2.1</span>
     <h1><span class="a">Split</span> <span class="b">Shift</span> Link</h1>
-    <p>One device hosts, the other joins with a four-digit code. Each player gets their own full screen. No sign-in needed. Both devices just need this file open and an internet connection.</p>
+    <p>One device hosts, the other joins with a four-digit code. Each player gets their own full screen, and every game starts with a how-to-play screen. No sign-in needed. Both devices just need this file open and an internet connection.</p>
   </header>
 
   <!-- step 1: host or join -->
@@ -142,6 +142,25 @@ button,select,input{font:inherit;color:inherit}
           <button class="big" type="button" data-play="race">Start racer</button>
         </div>
       </article>
+      <article class="bay">
+        <svg viewBox="0 0 400 190" role="img" aria-label="An air hockey table with two paddles and a puck">
+          <rect width="400" height="190" fill="#101113"/>
+          <rect x="14" y="14" width="372" height="162" rx="18" fill="#2a2d33"/>
+          <rect x="24" y="24" width="352" height="142" rx="10" fill="#16303a"/>
+          <line x1="200" y1="24" x2="200" y2="166" stroke="#ece7dc" stroke-opacity=".35" stroke-width="3"/>
+          <circle cx="200" cy="95" r="28" fill="none" stroke="#ece7dc" stroke-opacity=".35" stroke-width="3"/>
+          <rect x="16" y="65" width="8" height="60" fill="#ff8a2a"/><rect x="376" y="65" width="8" height="60" fill="#3cc5d4"/>
+          <circle cx="95" cy="80" r="17" fill="#ff8a2a"/><circle cx="95" cy="80" r="7" fill="#c96a1d"/>
+          <circle cx="300" cy="115" r="17" fill="#3cc5d4"/><circle cx="300" cy="115" r="7" fill="#2a929e"/>
+          <circle cx="160" cy="100" r="10" fill="#ece7dc"/>
+        </svg>
+        <div class="bay-body">
+          <h3>Air Hockey</h3>
+          <p>Shared table on both screens. Knock the puck into the other goal. On the iPad, drag your paddle with a finger.</p>
+          <div class="opt"><span class="label">First to</span><div class="seg" data-opt="hockTo"><button type="button" data-v="5">5</button><button type="button" data-v="7">7</button><button type="button" data-v="10">10</button></div></div>
+          <button class="big" type="button" data-play="hockey">Start air hockey</button>
+        </div>
+      </article>
     </div>
   </section>
   <style>
@@ -172,7 +191,11 @@ button,select,input{font:inherit;color:inherit}
           <tr><th>Gas</th><td><kbd>W</kbd> or <kbd>↑</kbd></td><td><kbd>RT</kbd> or <kbd>A</kbd></td><td>Gas button, or stick up</td></tr>
           <tr><th>Brake / reverse</th><td><kbd>S</kbd> or <kbd>↓</kbd></td><td><kbd>LT</kbd> or <kbd>B</kbd></td><td>Brake button</td></tr>
           <tr><th>Steer</th><td><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></td><td>Left stick or D-pad</td><td>Stick left and right</td></tr>
+          <tr class="group"><th colspan="4">Air Hockey</th></tr>
+          <tr><th>Move paddle</th><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows, or drag with the mouse</td><td>Left stick or D-pad</td><td>Drag your finger on the table</td></tr>
           <tr class="group"><th colspan="4">Anytime (either player)</th></tr>
+          <tr><th>Ready (how-to screen)</th><td><kbd>Space</kbd> or <kbd>Enter</kbd></td><td><kbd>A</kbd></td><td>I'm ready button</td></tr>
+          <tr><th>Leave game early</th><td><kbd>L</kbd> twice</td><td><kbd>Back</kbd> / <kbd>View</kbd> twice</td><td>Leave game button, tap twice</td></tr>
           <tr><th>Pause</th><td><kbd>P</kbd></td><td><kbd>Start</kbd></td><td>Pause button (top left)</td></tr>
           <tr><th>Restart (when paused)</th><td><kbd>R</kbd></td><td><kbd>Y</kbd></td><td>Menu button</td></tr>
           <tr><th>Back to lobby (when paused)</th><td><kbd>H</kbd></td><td><kbd>B</kbd></td><td>Menu button</td></tr>
@@ -195,6 +218,7 @@ button,select,input{font:inherit;color:inherit}
 <div id="game" hidden>
   <canvas id="cv"></canvas>
   <button class="pauseb" id="pauseBtn" type="button">Pause (P)</button>
+  <button class="pauseb leaveb" id="leaveBtn" type="button">Leave game (L)</button>
   <div id="touch" hidden>
     <div class="joyzone" id="joyZone"><div class="joy" id="joy"><div class="knob" id="knob"></div></div></div>
     <div class="tbtns" id="tbtns"></div>
@@ -204,6 +228,17 @@ button,select,input{font:inherit;color:inherit}
 <style>
 #game{position:fixed;inset:0;background:#0c0d0f;z-index:20;user-select:none;-webkit-user-select:none;touch-action:none}
 #cv{display:block;position:absolute;inset:0;touch-action:none}
+.leaveb{left:calc(120px + env(safe-area-inset-left,0px)) !important}
+.leaveb.armed{background:var(--warn);color:#141518;border-color:var(--warn)}
+.panel.wide{width:min(640px,100%);text-align:left}
+.panel.wide h2{font-size:40px}
+.htab{overflow-x:auto;border:1px solid var(--seam);border-radius:4px}
+.htab table{border-collapse:collapse;width:100%;min-width:460px;font-size:16px}
+.htab th,.htab td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--seam);vertical-align:top}
+.htab thead th{color:var(--dim);font-weight:600;font-size:14px}
+.rdy{display:flex;flex-wrap:wrap;gap:6px 18px}
+.rdy .yes{color:var(--ok);font-weight:700}
+.panel button:disabled{opacity:.6;cursor:default}
 .pauseb{position:absolute;z-index:25;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));background:rgba(20,21,24,.85);border:1px solid var(--seam);border-radius:4px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600}
 #touch{position:absolute;inset:0;z-index:22;pointer-events:none}
 .joyzone{position:absolute;left:0;bottom:0;width:45%;height:65%;pointer-events:auto;touch-action:none}
@@ -252,7 +287,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 function mulberry(a){ return () => { a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 
 /* ---------- options ---------- */
-const opt = {tankTo:5, track:0, laps:3};
+const opt = {tankTo:5, track:0, laps:3, hockTo:7};
 try { Object.assign(opt, JSON.parse(localStorage.getItem('sslink.opt')||'{}')); } catch(e){}
 const saveOpt = () => { try { localStorage.setItem('sslink.opt', JSON.stringify(opt)); } catch(e){} };
 
@@ -280,7 +315,7 @@ $('#fsBtn').addEventListener('click', e => { toggleFS(); e.currentTarget.blur();
 
 /* ---------- keyboard ---------- */
 const keys = new Set(), pressed = new Set();
-const GAME_KEYS = new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Slash','Period','Enter','NumpadEnter','KeyW','KeyA','KeyS','KeyD','KeyE','KeyP','KeyR','KeyH','KeyF']);
+const GAME_KEYS = new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Slash','Period','Enter','NumpadEnter','KeyW','KeyA','KeyS','KeyD','KeyE','KeyP','KeyR','KeyH','KeyF','KeyL']);
 addEventListener('keydown', e => {
   if (inGame() && GAME_KEYS.has(e.code)) e.preventDefault();
   if (!keys.has(e.code)) pressed.add(e.code);
@@ -294,22 +329,22 @@ const k = c => keys.has(c) ? 1 : 0;
 /* ---------- gamepads ---------- */
 let pads = [];
 const padPrev = {};
-let padEdge = {a:0,b:0,y:0,start:0};
+let padEdge = {a:0,b:0,y:0,start:0,back:0};
 const btn = (gp,i) => { const b = gp.buttons[i]; return b ? ((b.pressed || b.value > 0.5) ? 1 : 0) : 0; };
 const btnV = (gp,i) => { const b = gp.buttons[i]; return b ? (b.value || (b.pressed?1:0)) : 0; };
 function pollPads(){
   try { pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(g => g && g.connected !== false) : []; } catch(e){ pads = []; }
-  padEdge = {a:0,b:0,y:0,start:0};
+  padEdge = {a:0,b:0,y:0,start:0,back:0};
   for (const gp of pads){
     const prev = padPrev[gp.index] || {};
-    const cur = {a:btn(gp,0), b:btn(gp,1), y:btn(gp,3), start:btn(gp,9)};
+    const cur = {a:btn(gp,0), b:btn(gp,1), y:btn(gp,3), start:btn(gp,9), back:btn(gp,8)};
     for (const key in cur) if (cur[key] && !prev[key]) padEdge[key] = 1;
     padPrev[gp.index] = cur;
   }
 }
 
 /* ---------- touch ---------- */
-const touch = {jx:0, jy:0, fire:0, gas:0, brake:0, pause:0};
+const touch = {jx:0, jy:0, fire:0, gas:0, brake:0, pause:0, drag:null};
 const isTouch = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
 const joy = $('#joy'), knob = $('#knob');
 let joyId = null;
@@ -325,11 +360,17 @@ const jz = $('#joyZone');
 jz.addEventListener('pointerdown', e => { e.preventDefault(); joyId = e.pointerId; try{ jz.setPointerCapture(e.pointerId); }catch(_){} joyMove(e); });
 jz.addEventListener('pointermove', e => { if (e.pointerId === joyId) joyMove(e); });
 jz.addEventListener('pointerup', joyEnd); jz.addEventListener('pointercancel', joyEnd);
+let dragId = null;
+cv.addEventListener('pointerdown', e => { if (scene !== 'hockey') return; e.preventDefault(); dragId = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch(_){} touch.drag = {x:e.clientX, y:e.clientY}; });
+cv.addEventListener('pointermove', e => { if (e.pointerId === dragId) touch.drag = {x:e.clientX, y:e.clientY}; });
+const dragEnd = e => { if (e.pointerId === dragId){ dragId = null; touch.drag = null; } };
+cv.addEventListener('pointerup', dragEnd); cv.addEventListener('pointercancel', dragEnd);
 function setTouchButtons(kind){
   const box = $('#tbtns');
-  box.innerHTML = kind === 'tank'
-    ? '<button type="button" data-k="fire">FIRE</button>'
-    : '<button type="button" class="sm" data-k="brake">BRAKE</button><button type="button" data-k="gas">GAS</button>';
+  $('#joyZone').hidden = kind === 'hockey';
+  box.innerHTML = kind === 'tank' ? '<button type="button" data-k="fire">FIRE</button>'
+    : kind === 'race' ? '<button type="button" class="sm" data-k="brake">BRAKE</button><button type="button" data-k="gas">GAS</button>'
+    : '';
   box.querySelectorAll('button').forEach(b => {
     const kk = b.dataset.k;
     const on = e => { e.preventDefault(); touch[kk] = 1; b.classList.add('on'); try{ b.setPointerCapture(e.pointerId); }catch(_){} };
@@ -377,7 +418,8 @@ let fireN = 0, reqN = 0, req = null;                 // guest counters
 let seenFire = 0, seenReq = 0, guestPeer = null;     // host trackers
 let lastSend = 0, lostSince = 0;
 const myId = () => role === 'host' ? 0 : 1;
-const inGame = () => scene === 'tank' || scene === 'race';
+const inGame = () => scene === 'tank' || scene === 'race' || scene === 'hockey';
+let myRdy = -1, leaveArm = 0;
 
 function setStatus(html){ $('#netStatus').innerHTML = html; }
 const PEER_OPTS = Object.assign({debug:0}, window.SSLINK_PEER_OPTS || {});
@@ -540,10 +582,10 @@ function sendPresence(force){
   lastSend = now;
   let p;
   if (role === 'host'){
-    p = {role:'host', ver:1, sc:scene, md, ep, op:{tankTo:opt.tankTo, track:opt.track, laps:opt.laps},
+    p = {role:'host', ver:1, sc:scene, md, ep, op:{tankTo:opt.tankTo, track:opt.track, laps:opt.laps, hockTo:opt.hockTo}, rdy:myRdy,
       g: game ? game.g() : null, me: game ? game.me() : null};
   } else {
-    p = {role:'guest', ver:1, ep, me: game ? game.me() : null, fire:fireN, req};
+    p = {role:'guest', ver:1, ep, me: game ? game.me() : null, fire:fireN, req, rdy:myRdy};
   }
   nr.presence(p).catch(()=>{});
 }
@@ -553,26 +595,35 @@ function act(a){
   if (role === 'guest'){ reqN++; req = {n:reqN, a}; sendPresence(true); return; }
   if (a === 'pause'){ if (md === 'play') md = 'paused'; }
   else if (a === 'resume'){ if (md === 'paused') md = 'play'; }
-  else if (a === 'restart'){ if (md !== 'play') startGame(scene); }
+  else if (a === 'restart'){ if (md !== 'play') startGame(scene, false); }
   else if (a === 'hub'){ toLobby(); }
   sendPresence(true);
 }
-function startGame(name){
+function setReady(){ if (myRdy === ep) return; myRdy = ep; sendPresence(true); }
+function leaveHit(){
+  const now = performance.now();
+  if (leaveArm && now - leaveArm < 3000){ leaveArm = 0; setLeaveLabel(); act('hub'); }
+  else { leaveArm = now; setLeaveLabel(); }
+}
+function setLeaveLabel(){ const b = $('#leaveBtn'); b.textContent = leaveArm ? 'Tap again to leave' : 'Leave game (L)'; b.classList.toggle('armed', !!leaveArm); }
+$('#leaveBtn').addEventListener('click', e => { e.currentTarget.blur(); leaveHit(); });
+function startGame(name, help){
   if (role !== 'host' || !other) return;
-  ep++; md = 'play';
+  ep++; md = help === false ? 'play' : 'ready';
   enterGame(name);
   game.reset(opt);
   sendPresence(true);
 }
 function enterGame(name){
   try { document.activeElement && document.activeElement.blur && document.activeElement.blur(); } catch(e){}
-  scene = name; game = name === 'tank' ? Tank : Race;
+  scene = name; game = name === 'tank' ? Tank : name === 'race' ? Race : Hockey;
+  leaveArm = 0; setLeaveLabel(); touch.drag = null; dragId = null;
   $('#hub').hidden = true; $('#game').hidden = false;
   $('#touch').hidden = !isTouch; setTouchButtons(name);
   resize(); hideOv(); ovKey = '';
 }
 function toLobby(){
-  scene = 'lobby'; game = null; md = 'play';
+  scene = 'lobby'; game = null; md = 'play'; leaveArm = 0;
   $('#game').hidden = true; $('#hub').hidden = false; hideOv(); ovKey = '';
 }
 $('#pauseBtn').addEventListener('click', e => { e.currentTarget.blur(); act(curMd() === 'play' ? 'pause' : 'resume'); });
@@ -584,7 +635,7 @@ let ovKey = '';
 function hideOv(){ ov.hidden = true; ov.innerHTML = ''; }
 ov.addEventListener('click', e => {
   const b = e.target.closest('button[data-act]'); if (!b) return; b.blur();
-  if (b.dataset.act === 'leave') leave(); else act(b.dataset.act);
+  if (b.dataset.act === 'leave') leave(); else if (b.dataset.act === 'ready') setReady(); else act(b.dataset.act);
 });
 function syncOverlay(){
   let key = '', html = '';
@@ -593,6 +644,17 @@ function syncOverlay(){
     key = 'lost';
     html = `<div class="panel"><h2>Waiting</h2><p>${role === 'host' ? 'The other device left or lost its connection. The game will pick up when it rejoins with code ' + esc(code) + '.' : 'Lost the host. Waiting for it to come back.'}</p>
       <div class="acts">${role === 'host' ? '<button data-act="hub" type="button">Back to lobby <span>H</span></button>' : ''}<button data-act="leave" type="button">Leave game</button></div></div>`;
+  } else if (m === 'ready' && game){
+    const h = HELP[scene], meR = myRdy === ep, otR = other.rdy === ep;
+    const o = role === 'host' ? opt : (other.op || opt);
+    key = 'ready' + ep + meR + otR;
+    const rows = h.ctl.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+    html = `<div class="panel wide"><span class="label">How to play · you are ${NAME[myId()]}</span><h2>${h.name}</h2><p>${h.goal(o)}</p>
+      <div class="htab"><table><thead><tr><th>Action</th><th>Keyboard</th><th>Controller</th><th>iPad touch</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p>Pause with <b>P</b>, the Pause button, or Start. To quit early, press <b>Leave game</b> twice (or <b>L</b> twice).</p>
+      <p class="rdy"><span class="${meR ? 'yes' : ''}">You: ${meR ? 'ready' : 'not ready'}</span><span class="${otR ? 'yes' : ''}">Other player: ${otR ? 'ready' : 'not ready'}</span></p>
+      <div class="acts">${meR ? '<button type="button" disabled>Waiting for the other player…</button>' : '<button data-act="ready" type="button">I\'m ready <span>Space · Enter · A</span></button>'}
+      <button data-act="hub" type="button">Back to lobby</button></div></div>`;
   } else if (m === 'paused'){
     key = 'paused';
     html = `<div class="panel"><h2>Paused</h2><p>Either player can resume.</p>
@@ -1093,6 +1155,192 @@ const Race = (() => {
   return S;
 })();
 
+/* ---------- how-to-play text, shown before each game ---------- */
+const HELP = {
+  tank: {name:'Ricochet Tanks',
+    goal: o => `Shoot the other tank. Shots bounce off walls, so watch out for your own rebounds. Drive over the yellow hexagons for power-ups: three dots is a triple shot, a ring is a shield, and arrows are speed. Last tank standing wins the round. First to ${o.tankTo} rounds wins.`,
+    ctl: [['Drive','<kbd>W</kbd> <kbd>S</kbd> or <kbd>↑</kbd> <kbd>↓</kbd>','Left stick, RT / LT','Stick up and down'],
+          ['Turn','<kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd>','Left stick','Stick left and right'],
+          ['Fire','<kbd>Space</kbd>, <kbd>/</kbd> or <kbd>Enter</kbd>','<kbd>A</kbd> or <kbd>RB</kbd>','FIRE button']]},
+  race: {name:'Twin Apex',
+    goal: o => `Race ${o.laps} laps. Your screen follows your car, and the minimap shows where the other car is. Stay on the dark asphalt, because grass slows you down a lot. First across the line after the last lap wins.`,
+    ctl: [['Gas','<kbd>W</kbd> or <kbd>↑</kbd>','<kbd>RT</kbd> or <kbd>A</kbd>','GAS button'],
+          ['Brake / reverse','<kbd>S</kbd> or <kbd>↓</kbd>','<kbd>LT</kbd> or <kbd>B</kbd>','BRAKE button'],
+          ['Steer','<kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd>','Left stick','Stick left and right']]},
+  hockey: {name:'Air Hockey',
+    goal: o => `Knock the puck into the other player's goal. Orange defends the left goal and Teal defends the right. You can only move in your own half. Hit the puck while you're moving to shoot harder. First to ${o.hockTo} goals wins.`,
+    ctl: [['Move paddle','<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows, or drag with the mouse','Left stick or D-pad','Drag your finger on the table']]}
+};
+
+/* ======================================================
+   AIR HOCKEY: each device moves its own paddle; the host runs the puck
+   ====================================================== */
+const Hockey = (() => {
+  const W = 1200, H = 680, GOAL = 230, PR = 40, KR = 24, HUD = 70;
+  const S = {};
+  let me = null, puck = {x:W/2, y:H/2, vx:0, vy:0}, sc = [0,0], ph = 'face', cd = 0, to = 7;
+  let goals = 0, lastScorer = -1, seenGoals = 0, flashT = 0, flashW = 0, parts = [];
+  const view = {s:1, x0:0, y0:0};
+  const home = id => ({x: id ? W-170 : 170, y: H/2, vx:0, vy:0});
+  function serve(toward){
+    puck = {x: W/2 + (toward === 0 ? -150 : toward === 1 ? 150 : 0), y: H/2, vx:0, vy:0};
+    ph = 'face'; cd = 1.3;
+  }
+  S.reset = o => {
+    to = (o && o.hockTo) || 7; me = home(myId());
+    goals = 0; seenGoals = 0; flashT = 0; parts = [];
+    if (role === 'host'){ sc = [0,0]; lastScorer = -1; serve(-1); }
+    else puck = {x:W/2, y:H/2, vx:0, vy:0};
+  };
+  function movePaddle(dt, inp){
+    const px = me.x, py = me.y, id = myId();
+    if (touch.drag){
+      const tx = (touch.drag.x - view.x0)/view.s, ty = (touch.drag.y - view.y0)/view.s;
+      let dx = tx - me.x, dy = ty - me.y;
+      const max = 2600*dt, m = Math.hypot(dx,dy);
+      if (m > max){ dx *= max/m; dy *= max/m; }
+      me.x += dx; me.y += dy;
+    } else {
+      let ax = inp.turn, ay = inp.down - inp.up;
+      const m = Math.hypot(ax,ay); if (m > 1){ ax /= m; ay /= m; }
+      me.vx += (ax*840 - me.vx)*Math.min(1, 14*dt);
+      me.vy += (ay*840 - me.vy)*Math.min(1, 14*dt);
+      me.x += me.vx*dt; me.y += me.vy*dt;
+    }
+    me.x = clamp(me.x, id ? W/2+PR : PR, id ? W-PR : W/2-PR);
+    me.y = clamp(me.y, PR, H-PR);
+    if (dt > 0){ me.vx = (me.x-px)/dt; me.vy = (me.y-py)/dt; }
+  }
+  function hitPaddle(p){
+    const dx = puck.x - p.x, dy = puck.y - p.y, d = Math.hypot(dx,dy);
+    if (d >= PR+KR || d === 0) return;
+    const nx = dx/d, ny = dy/d;
+    puck.x = p.x + nx*(PR+KR); puck.y = p.y + ny*(PR+KR);
+    const rel = (puck.vx - (p.vx||0))*nx + (puck.vy - (p.vy||0))*ny;
+    if (rel < 0){ puck.vx -= 1.85*rel*nx; puck.vy -= 1.85*rel*ny; }
+  }
+  function goal(w){
+    sc[w]++; goals++; lastScorer = w;
+    if (sc[w] >= to){ md = 'over'; ph = 'over'; } else serve(1-w);
+  }
+  function hostPhys(dt){
+    const gm = latestOtherMe(), gp = gm && gm.key === ep ? gm : home(1);
+    const pads = [me, gp], steps = 5, h = dt/steps;
+    const mTop = H/2 - GOAL/2, mBot = H/2 + GOAL/2;
+    for (let i=0; i<steps; i++){
+      puck.x += puck.vx*h; puck.y += puck.vy*h;
+      const inMouth = puck.y > mTop + KR*0.4 && puck.y < mBot - KR*0.4;
+      if (puck.x < KR || puck.x > W-KR){
+        if (inMouth || puck.x < 0 || puck.x > W){ puck.y = clamp(puck.y, mTop + KR, mBot - KR); }
+        else if (puck.x < KR){ puck.x = KR; puck.vx = Math.abs(puck.vx)*0.9; }
+        else { puck.x = W-KR; puck.vx = -Math.abs(puck.vx)*0.9; }
+      }
+      if (puck.y < KR){ puck.y = KR; puck.vy = Math.abs(puck.vy)*0.9; }
+      if (puck.y > H-KR){ puck.y = H-KR; puck.vy = -Math.abs(puck.vy)*0.9; }
+      for (const p of pads) hitPaddle(p);
+      if (puck.x < -KR){ goal(1); return; }
+      if (puck.x > W+KR){ goal(0); return; }
+    }
+    const f = Math.exp(-0.22*dt); puck.vx *= f; puck.vy *= f;
+    const sp = Math.hypot(puck.vx, puck.vy);
+    if (sp > 1700){ puck.vx *= 1700/sp; puck.vy *= 1700/sp; }
+  }
+  S.update = (dt, inp, now) => {
+    flashT = Math.max(0, flashT - dt);
+    for (let i=parts.length-1;i>=0;i--){ const p=parts[i]; p.life-=dt; if(p.life<=0){parts.splice(i,1);continue;} p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=Math.exp(-3*dt); p.vy*=Math.exp(-3*dt); }
+    if (curMd() !== 'play' || !other || !me) return;
+    movePaddle(dt, inp);
+    if (role === 'host'){
+      if (ph === 'face'){ cd -= dt; if (cd <= 0) ph = 'play'; }
+      else if (ph === 'play') hostPhys(dt);
+    }
+  };
+  S.g = () => role === 'host' ? {sc, ph, cd:r1(cd), pk:[r1(puck.x), r1(puck.y), Math.round(puck.vx), Math.round(puck.vy)], gn:goals, ls:lastScorer} : null;
+  S.me = () => me ? {key:ep, x:r1(me.x), y:r1(me.y), vx:Math.round(me.vx), vy:Math.round(me.vy)} : null;
+  S.result = () => {
+    const s_ = role === 'host' ? sc : (other && other.g ? other.g.sc : [0,0]);
+    return {w: s_[0] >= s_[1] ? 0 : 1, body:`<p class="results"><span><span class="c1">Orange</span> ${s_[0]} · ${s_[1]} <span class="c2">Teal</span></span></p>`};
+  };
+
+  function drawPaddle(p, id, mine){
+    const col = id ? COL.p2 : COL.p1, dark = id ? COL.p2d : COL.p1d;
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.arc(p.x+5, p.y+7, PR, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p.x, p.y, PR, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = dark; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(p.x, p.y, PR-10, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = dark; ctx.beginPath(); ctx.arc(p.x, p.y, 15, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.arc(p.x-5, p.y-5, 6, 0, Math.PI*2); ctx.fill();
+    if (mine){
+      ctx.fillStyle = col; ctx.font = `700 16px ${UI}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText('YOU', p.x, p.y - PR - 10);
+    }
+  }
+  S.draw = now => {
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.fillStyle = '#0c0d0f'; ctx.fillRect(0,0,CW,CH);
+    const g = role === 'host' ? null : (other && other.g);
+    const scv = role === 'host' ? sc : (g ? g.sc : [0,0]);
+    const phv = role === 'host' ? ph : (g ? g.ph : 'face');
+    const gn = role === 'host' ? goals : (g ? g.gn : 0), ls = role === 'host' ? lastScorer : (g ? g.ls : -1);
+    let pk;
+    if (role === 'host') pk = puck;
+    else if (g){ const age = Math.min(0.05, (now - otherRecvT)/1000); pk = {x: g.pk[0] + g.pk[2]*age, y: g.pk[1] + g.pk[3]*age}; }
+    else pk = {x:W/2, y:H/2};
+    if (gn > seenGoals){
+      seenGoals = gn; flashT = 1.6; flashW = ls;
+      const gx = ls === 0 ? W : 0;
+      for (let i=0;i<40;i++){ const a = rand(0,Math.PI*2), sp = rand(80,420); parts.push({x:gx, y:H/2, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:rand(.5,1.1), col: ls ? COL.p2 : COL.p1, r:rand(3,7)}); }
+    }
+    const TOP = 58, s = Math.min(CW/(W+70), (CH-TOP)/(H+HUD+40));
+    const ox = (CW - W*s)/2, oy = TOP + (CH - TOP - (H+HUD+20)*s)/2;
+    view.s = s; view.x0 = ox; view.y0 = oy + (HUD+20)*s;
+    ctx.setTransform(DPR*s,0,0,DPR*s,DPR*ox,DPR*oy);
+    // scoreboard
+    ctx.textBaseline = 'alphabetic'; ctx.font = `400 46px ${DISP}`;
+    ctx.fillStyle = COL.p1; ctx.textAlign = 'left'; ctx.fillText('ORANGE ' + scv[0], 0, 44);
+    ctx.fillStyle = COL.p2; ctx.textAlign = 'right'; ctx.fillText(scv[1] + ' TEAL', W, 44);
+    ctx.font = `600 18px ${UI}`; ctx.fillStyle = COL.dim; ctx.textAlign = 'center';
+    const goalTo = role === 'host' ? to : (other && other.op ? other.op.hockTo : to);
+    ctx.fillText(`FIRST TO ${goalTo}  ·  YOU ARE ${NAME[myId()].toUpperCase()}`, W/2, 38);
+    ctx.translate(0, HUD+20);
+    // table
+    ctx.fillStyle = '#2a2d33'; rr(ctx, -20, -20, W+40, H+40, 28); ctx.fill();
+    ctx.fillStyle = '#16303a'; rr(ctx, 0, 0, W, H, 14); ctx.fill();
+    ctx.fillStyle = 'rgba(255,138,42,.05)'; ctx.fillRect(0, 0, W/2, H);
+    ctx.fillStyle = 'rgba(60,197,212,.05)'; ctx.fillRect(W/2, 0, W/2, H);
+    ctx.fillStyle = 'rgba(236,231,220,.07)';
+    for (let x=30; x<W; x+=40) for (let y=30; y<H; y+=40) ctx.fillRect(x-1.5, y-1.5, 3, 3);
+    ctx.strokeStyle = 'rgba(236,231,220,.35)'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(W/2, 0); ctx.lineTo(W/2, H); ctx.stroke();
+    ctx.beginPath(); ctx.arc(W/2, H/2, 90, 0, Math.PI*2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,138,42,.5)'; ctx.beginPath(); ctx.arc(0, H/2, 150, -Math.PI/2, Math.PI/2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(60,197,212,.5)'; ctx.beginPath(); ctx.arc(W, H/2, 150, Math.PI/2, Math.PI*1.5); ctx.stroke();
+    // goal slots, coloured by who defends them
+    ctx.fillStyle = '#08090a'; ctx.fillRect(-20, H/2-GOAL/2, 20, GOAL); ctx.fillRect(W, H/2-GOAL/2, 20, GOAL);
+    ctx.fillStyle = COL.p1; ctx.fillRect(-20, H/2-GOAL/2-6, 20, 6); ctx.fillRect(-20, H/2+GOAL/2, 20, 6);
+    ctx.fillStyle = COL.p2; ctx.fillRect(W, H/2-GOAL/2-6, 20, 6); ctx.fillRect(W, H/2+GOAL/2, 20, 6);
+    // paddles
+    const id = myId();
+    const rm = remoteMe(now), other_ = rm && rm.key === ep ? rm : home(1-id);
+    drawPaddle(other_, 1-id, false);
+    if (me) drawPaddle(me, id, true);
+    // puck
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.arc(pk.x+4, pk.y+6, KR, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#ece7dc'; ctx.beginPath(); ctx.arc(pk.x, pk.y, KR, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#b9b3a6'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(pk.x, pk.y, KR-7, 0, Math.PI*2); ctx.stroke();
+    for (const p of parts){ ctx.globalAlpha = clamp(p.life,0,1); ctx.fillStyle = p.col; ctx.fillRect(p.x-p.r/2, p.y-p.r/2, p.r, p.r); }
+    ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (flashT > 0){
+      ctx.globalAlpha = Math.min(1, flashT*1.5); ctx.font = `400 96px ${DISP}`;
+      ctx.fillStyle = flashW ? COL.p2 : COL.p1; ctx.fillText('GOAL', W/2, H/2 - 140);
+      ctx.globalAlpha = 1;
+    } else if (phv === 'face'){
+      ctx.font = `600 22px ${UI}`; ctx.fillStyle = COL.chalk; ctx.fillText('FACE-OFF', W/2, H/2 - 120);
+    }
+    ctx.textBaseline = 'alphabetic';
+  };
+  return S;
+})();
+
 /* ---------- lobby wiring ---------- */
 let game = null;
 function syncSegs(){
@@ -1120,7 +1368,7 @@ function lobbyTick(){
 function guestFollow(){
   if (!other) return;
   const sc = other.sc;
-  if ((sc === 'tank' || sc === 'race') && (scene !== sc || ep !== other.ep)){
+  if ((sc === 'tank' || sc === 'race' || sc === 'hockey') && (scene !== sc || ep !== other.ep)){
     ep = other.ep;
     if (scene !== sc) enterGame(sc);
     buf = buf.slice(-2);
@@ -1146,7 +1394,11 @@ function frame(t){
   if (game && inGame()){
     const m = curMd();
     const pauseHit = pressed.has('KeyP') || padEdge.start;
-    if (m === 'play' && pauseHit) act('pause');
+    if (leaveArm && performance.now() - leaveArm >= 3000){ leaveArm = 0; setLeaveLabel(); }
+    if (pressed.has('KeyL') || padEdge.back) leaveHit();
+    if (role === 'host' && m === 'ready' && other && myRdy === ep && other.rdy === ep){ md = 'play'; sendPresence(true); }
+    if (m === 'ready'){ if (pressed.has('Space') || pressed.has('Enter') || pressed.has('NumpadEnter') || padEdge.a) setReady(); }
+    else if (m === 'play' && pauseHit) act('pause');
     else if (m === 'paused'){
       if (pauseHit) act('resume');
       else if (pressed.has('KeyR') || padEdge.y) act('restart');
