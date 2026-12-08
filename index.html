@@ -72,7 +72,7 @@ button,select,input{font:inherit;color:inherit}
 
 <main class="hub" id="hub">
   <header class="mast">
-    <span class="label">Two devices, one game · version 2.1</span>
+    <span class="label">Two devices, one game · version 2.2</span>
     <h1><span class="a">Split</span> <span class="b">Shift</span> Link</h1>
     <p>One device hosts, the other joins with a four-digit code. Each player gets their own full screen, and every game starts with a how-to-play screen. No sign-in needed. Both devices just need this file open and an internet connection.</p>
   </header>
@@ -161,6 +161,56 @@ button,select,input{font:inherit;color:inherit}
           <button class="big" type="button" data-play="hockey">Start air hockey</button>
         </div>
       </article>
+      <article class="bay">
+        <svg viewBox="0 0 400 190" role="img" aria-label="Two glowing light-cycle trails on a dark grid">
+          <rect width="400" height="190" fill="#101418"/>
+          <g stroke="#78b4c8" stroke-opacity=".12"><path d="M40 0V190M80 0V190M120 0V190M160 0V190M200 0V190M240 0V190M280 0V190M320 0V190M360 0V190M0 40H400M0 80H400M0 120H400M0 160H400"/></g>
+          <polyline points="30,120 130,120 130,50 250,50 250,90" fill="none" stroke="#ff8a2a" stroke-width="9"/>
+          <rect x="244" y="86" width="12" height="12" fill="#f4efe4"/>
+          <polyline points="370,70 300,70 300,150 190,150 190,110" fill="none" stroke="#3cc5d4" stroke-width="9"/>
+          <rect x="184" y="104" width="12" height="12" fill="#f4efe4"/>
+        </svg>
+        <div class="bay-body">
+          <h3>Light Cycles</h3>
+          <p>Shared arena. Your cycle leaves a wall behind it. Box the other rider in and don't crash.</p>
+          <div class="opt"><span class="label">First to</span><div class="seg" data-opt="cycTo"><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="7">7</button></div></div>
+          <button class="big" type="button" data-play="cycle">Start light cycles</button>
+        </div>
+      </article>
+      <article class="bay">
+        <svg viewBox="0 0 400 190" role="img" aria-label="A runner jumping between night rooftops">
+          <defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141826"/><stop offset="1" stop-color="#3a2740"/></linearGradient></defs>
+          <rect width="400" height="190" fill="url(#skyg)"/>
+          <circle cx="320" cy="40" r="16" fill="#ece7dc" fill-opacity=".85"/>
+          <g fill="#242a3a"><rect x="0" y="90" width="60" height="100"/><rect x="70" y="70" width="50" height="120"/><rect x="250" y="80" width="70" height="110"/><rect x="330" y="100" width="70" height="90"/></g>
+          <rect x="0" y="130" width="150" height="60" fill="#2b2f38"/><rect x="-4" y="130" width="158" height="6" fill="#3d424e"/>
+          <rect x="215" y="115" width="185" height="75" fill="#2b2f38"/><rect x="211" y="115" width="193" height="6" fill="#3d424e"/>
+          <rect x="300" y="91" width="24" height="24" fill="#5b616b"/><rect x="300" y="91" width="24" height="4" fill="#f2c94c"/>
+          <g transform="translate(178 92)"><rect x="-6" y="-24" width="12" height="15" rx="3" fill="#ff8a2a"/><circle cx="1" cy="-29" r="5" fill="#f0d9c0"/><path d="M0 -10 L8 -2 M0 -10 L-7 -4" stroke="#b85f17" stroke-width="4" stroke-linecap="round"/></g>
+          <g fill="#f2c94c" fill-opacity=".5"><rect x="20" y="148" width="7" height="9"/><rect x="66" y="160" width="7" height="9"/><rect x="240" y="140" width="7" height="9"/><rect x="350" y="152" width="7" height="9"/></g>
+        </svg>
+        <div class="bay-body">
+          <h3>Rooftop Run</h3>
+          <p>Side-scrolling race over rooftops. Each screen follows its own runner. Fall and you restart at the last flag.</p>
+          <div class="opt"><span class="label">Course</span><div class="seg" data-opt="runLen"><button type="button" data-v="0">Short</button><button type="button" data-v="1">Long</button></div></div>
+          <button class="big" type="button" data-play="run">Start rooftop run</button>
+        </div>
+      </article>
+      <article class="bay">
+        <svg viewBox="0 0 400 190" role="img" aria-label="A big GO signal between two buttons">
+          <rect width="400" height="190" fill="#141518"/>
+          <circle cx="200" cy="95" r="58" fill="#7fd36b"/>
+          <text x="200" y="110" text-anchor="middle" font-family="Saira Stencil One, Impact, sans-serif" font-size="44" fill="#141518">GO!</text>
+          <circle cx="62" cy="95" r="30" fill="#ff8a2a"/><circle cx="62" cy="95" r="16" fill="#b85f17"/>
+          <circle cx="338" cy="95" r="30" fill="#3cc5d4"/><circle cx="338" cy="95" r="16" fill="#23838e"/>
+        </svg>
+        <div class="bay-body">
+          <h3>Reflex Duel</h3>
+          <p>One-button minigames: Quick Draw, Button Mash and Bullseye. Each device times its own presses.</p>
+          <div class="opt"><span class="label">First to</span><div class="seg" data-opt="flexTo"><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></div>
+          <button class="big" type="button" data-play="reflex">Start reflex duel</button>
+        </div>
+      </article>
     </div>
   </section>
   <style>
@@ -193,6 +243,13 @@ button,select,input{font:inherit;color:inherit}
           <tr><th>Steer</th><td><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></td><td>Left stick or D-pad</td><td>Stick left and right</td></tr>
           <tr class="group"><th colspan="4">Air Hockey</th></tr>
           <tr><th>Move paddle</th><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows, or drag with the mouse</td><td>Left stick or D-pad</td><td>Drag your finger on the table</td></tr>
+          <tr class="group"><th colspan="4">Light Cycles</th></tr>
+          <tr><th>Steer</th><td>Arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> (press the direction to go)</td><td>Left stick or D-pad</td><td>Push the stick the way to go</td></tr>
+          <tr class="group"><th colspan="4">Rooftop Run</th></tr>
+          <tr><th>Run</th><td><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></td><td>Left stick or D-pad</td><td>Stick left and right</td></tr>
+          <tr><th>Jump (hold for higher)</th><td><kbd>Space</kbd>, <kbd>W</kbd> or <kbd>↑</kbd></td><td><kbd>A</kbd></td><td>JUMP button</td></tr>
+          <tr class="group"><th colspan="4">Reflex Duel</th></tr>
+          <tr><th>Press</th><td><kbd>Space</kbd> or <kbd>Enter</kbd></td><td><kbd>A</kbd></td><td>TAP button, or tap anywhere</td></tr>
           <tr class="group"><th colspan="4">Anytime (either player)</th></tr>
           <tr><th>Ready (how-to screen)</th><td><kbd>Space</kbd> or <kbd>Enter</kbd></td><td><kbd>A</kbd></td><td>I'm ready button</td></tr>
           <tr><th>Leave game early</th><td><kbd>L</kbd> twice</td><td><kbd>Back</kbd> / <kbd>View</kbd> twice</td><td>Leave game button, tap twice</td></tr>
@@ -247,6 +304,7 @@ button,select,input{font:inherit;color:inherit}
 .tbtns{position:absolute;right:calc(30px + env(safe-area-inset-right,0px));bottom:calc(36px + env(safe-area-inset-bottom,0px));display:flex;gap:18px;align-items:flex-end;pointer-events:auto}
 .tbtns button{width:112px;height:112px;border-radius:50%;border:3px solid rgba(236,231,220,.55);background:rgba(236,231,220,.12);font-weight:700;font-size:20px;letter-spacing:.04em;touch-action:none}
 .tbtns button.on{background:rgba(236,231,220,.4)}
+.tbtns button.huge{width:190px;height:190px;font-size:30px}
 .tbtns button.sm{width:88px;height:88px;font-size:17px}
 #ov{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(8,9,11,.62);padding:16px}
 .panel{background:var(--bay);border:1px solid var(--seam);border-radius:6px;padding:26px 30px;display:grid;gap:14px;width:min(440px,100%);text-align:center}
@@ -287,7 +345,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 function mulberry(a){ return () => { a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 
 /* ---------- options ---------- */
-const opt = {tankTo:5, track:0, laps:3, hockTo:7};
+const opt = {tankTo:5, track:0, laps:3, hockTo:7, cycTo:3, runLen:0, flexTo:4};
 try { Object.assign(opt, JSON.parse(localStorage.getItem('sslink.opt')||'{}')); } catch(e){}
 const saveOpt = () => { try { localStorage.setItem('sslink.opt', JSON.stringify(opt)); } catch(e){} };
 
@@ -315,11 +373,15 @@ $('#fsBtn').addEventListener('click', e => { toggleFS(); e.currentTarget.blur();
 
 /* ---------- keyboard ---------- */
 const keys = new Set(), pressed = new Set();
+const FIRE_CODES = new Set(['Space','Slash','Period','Enter','NumpadEnter','KeyE']);
+let taps = 0, tapSeen = 0;
+const takeTap = () => { const n = taps - tapSeen; tapSeen = taps; return n; };
 const GAME_KEYS = new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Slash','Period','Enter','NumpadEnter','KeyW','KeyA','KeyS','KeyD','KeyE','KeyP','KeyR','KeyH','KeyF','KeyL']);
 addEventListener('keydown', e => {
   if (inGame() && GAME_KEYS.has(e.code)) e.preventDefault();
   if (!keys.has(e.code)) pressed.add(e.code);
   keys.add(e.code);
+  if (!e.repeat && FIRE_CODES.has(e.code)) taps++;
   if (e.code === 'KeyF' && !e.repeat && !e.ctrlKey && !e.metaKey && document.activeElement.tagName !== 'INPUT') toggleFS();
 });
 addEventListener('keyup', e => { keys.delete(e.code); });
@@ -337,8 +399,8 @@ function pollPads(){
   padEdge = {a:0,b:0,y:0,start:0,back:0};
   for (const gp of pads){
     const prev = padPrev[gp.index] || {};
-    const cur = {a:btn(gp,0), b:btn(gp,1), y:btn(gp,3), start:btn(gp,9), back:btn(gp,8)};
-    for (const key in cur) if (cur[key] && !prev[key]) padEdge[key] = 1;
+    const cur = {a:btn(gp,0), b:btn(gp,1), y:btn(gp,3), start:btn(gp,9), back:btn(gp,8), x:btn(gp,2), rb:btn(gp,5)};
+    for (const key in cur) if (cur[key] && !prev[key]){ padEdge[key] = 1; if (key === 'a' || key === 'x' || key === 'rb') taps++; }
     padPrev[gp.index] = cur;
   }
 }
@@ -361,19 +423,21 @@ jz.addEventListener('pointerdown', e => { e.preventDefault(); joyId = e.pointerI
 jz.addEventListener('pointermove', e => { if (e.pointerId === joyId) joyMove(e); });
 jz.addEventListener('pointerup', joyEnd); jz.addEventListener('pointercancel', joyEnd);
 let dragId = null;
-cv.addEventListener('pointerdown', e => { if (scene !== 'hockey') return; e.preventDefault(); dragId = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch(_){} touch.drag = {x:e.clientX, y:e.clientY}; });
+cv.addEventListener('pointerdown', e => { if (scene === 'reflex'){ e.preventDefault(); touch.fire = 1; taps++; return; } if (scene !== 'hockey') return; e.preventDefault(); dragId = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch(_){} touch.drag = {x:e.clientX, y:e.clientY}; });
 cv.addEventListener('pointermove', e => { if (e.pointerId === dragId) touch.drag = {x:e.clientX, y:e.clientY}; });
-const dragEnd = e => { if (e.pointerId === dragId){ dragId = null; touch.drag = null; } };
+const dragEnd = e => { if (scene === 'reflex') touch.fire = 0; if (e.pointerId === dragId){ dragId = null; touch.drag = null; } };
 cv.addEventListener('pointerup', dragEnd); cv.addEventListener('pointercancel', dragEnd);
 function setTouchButtons(kind){
   const box = $('#tbtns');
-  $('#joyZone').hidden = kind === 'hockey';
+  $('#joyZone').hidden = kind === 'hockey' || kind === 'reflex';
   box.innerHTML = kind === 'tank' ? '<button type="button" data-k="fire">FIRE</button>'
     : kind === 'race' ? '<button type="button" class="sm" data-k="brake">BRAKE</button><button type="button" data-k="gas">GAS</button>'
+    : kind === 'run' ? '<button type="button" data-k="fire">JUMP</button>'
+    : kind === 'reflex' ? '<button type="button" class="huge" data-k="fire">TAP</button>'
     : '';
   box.querySelectorAll('button').forEach(b => {
     const kk = b.dataset.k;
-    const on = e => { e.preventDefault(); touch[kk] = 1; b.classList.add('on'); try{ b.setPointerCapture(e.pointerId); }catch(_){} };
+    const on = e => { e.preventDefault(); touch[kk] = 1; if (kk === 'fire') taps++; b.classList.add('on'); try{ b.setPointerCapture(e.pointerId); }catch(_){} };
     const off = () => { touch[kk] = 0; b.classList.remove('on'); };
     b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
   });
@@ -418,7 +482,8 @@ let fireN = 0, reqN = 0, req = null;                 // guest counters
 let seenFire = 0, seenReq = 0, guestPeer = null;     // host trackers
 let lastSend = 0, lostSince = 0;
 const myId = () => role === 'host' ? 0 : 1;
-const inGame = () => scene === 'tank' || scene === 'race' || scene === 'hockey';
+const GAME_IDS = ['tank','race','hockey','cycle','run','reflex'];
+const inGame = () => GAME_IDS.includes(scene);
 let myRdy = -1, leaveArm = 0;
 
 function setStatus(html){ $('#netStatus').innerHTML = html; }
@@ -582,7 +647,7 @@ function sendPresence(force){
   lastSend = now;
   let p;
   if (role === 'host'){
-    p = {role:'host', ver:1, sc:scene, md, ep, op:{tankTo:opt.tankTo, track:opt.track, laps:opt.laps, hockTo:opt.hockTo}, rdy:myRdy,
+    p = {role:'host', ver:1, sc:scene, md, ep, op:{tankTo:opt.tankTo, track:opt.track, laps:opt.laps, hockTo:opt.hockTo, cycTo:opt.cycTo, runLen:opt.runLen, flexTo:opt.flexTo}, rdy:myRdy,
       g: game ? game.g() : null, me: game ? game.me() : null};
   } else {
     p = {role:'guest', ver:1, ep, me: game ? game.me() : null, fire:fireN, req, rdy:myRdy};
@@ -616,7 +681,7 @@ function startGame(name, help){
 }
 function enterGame(name){
   try { document.activeElement && document.activeElement.blur && document.activeElement.blur(); } catch(e){}
-  scene = name; game = name === 'tank' ? Tank : name === 'race' ? Race : Hockey;
+  scene = name; game = {tank:Tank, race:Race, hockey:Hockey, cycle:Cycle, run:Run, reflex:Reflex}[name];
   leaveArm = 0; setLeaveLabel(); touch.drag = null; dragId = null;
   $('#hub').hidden = true; $('#game').hidden = false;
   $('#touch').hidden = !isTouch; setTouchButtons(name);
@@ -776,9 +841,7 @@ const Tank = (() => {
     cd[0] -= dt; cd[1] -= dt;
     const gRaw = guestRaw(), gDisp = remoteMe(now) || gRaw;
     if (alive[0]) moveTank(me, inp, dt, fx[0].sp > 0, alive[1] ? gDisp : null);
-    const f = inp.fire ? 1 : 0;
-    if (f && !me.prevFire && cd[0] <= 0 && ph === 'play' && alive[0]) spawnB(0, me);
-    me.prevFire = f;
+    if (takeTap() > 0 && cd[0] <= 0 && ph === 'play' && alive[0]) spawnB(0, me);
     const gf = other.fire|0;
     if (gf > seenFire){ seenFire = gf; if (alive[1] && cd[1] <= 0 && ph === 'play') spawnB(1, gRaw); }
     const pos = [me, gRaw];
@@ -832,9 +895,7 @@ const Tank = (() => {
     if (g.al[1]){
       const h = remoteMe(now);
       moveTank(me, inp, dt, g.fx[1][1] > 0, g.al[0] && h ? h : null);
-      const f = inp.fire ? 1 : 0;
-      if (f && !me.prevFire && me.cd <= 0 && g.ph === 'play'){ fireN++; me.cd = 0.22; sendPresence(true); }
-      me.prevFire = f;
+      if (takeTap() > 0 && me.cd <= 0 && g.ph === 'play'){ fireN++; me.cd = 0.22; sendPresence(true); }
     }
   }
 
@@ -1341,6 +1402,482 @@ const Hockey = (() => {
   return S;
 })();
 
+HELP.cycle = {name:'Light Cycles',
+  goal: o => `Your light cycle leaves a solid trail behind it. Don't hit any trail (yours or theirs) or the edge of the arena, and try to make the other rider crash first. You can't turn straight back the way you came. The cycles speed up as each round goes on. First to ${o.cycTo} rounds wins.`,
+  ctl: [['Steer','Arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>: press the direction you want to go','Left stick or D-pad','Push the stick the way you want to go']]};
+HELP.run = {name:'Rooftop Run',
+  goal: o => `Race across the rooftops to the checkered flag (${o.runLen ? 'long' : 'short'} course). Jump the gaps and the crates. If you fall, you restart at the last small flag you passed. The other runner shows faintly and can't block you. First to the finish wins.`,
+  ctl: [['Run','<kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd>','Left stick or D-pad','Stick left and right'],
+        ['Jump (hold for higher)','<kbd>Space</kbd>, <kbd>W</kbd> or <kbd>↑</kbd>','<kbd>A</kbd>','JUMP button']]};
+HELP.reflex = {name:'Reflex Duel',
+  goal: o => `Quick one-button minigames, one per round. <b>Quick Draw:</b> wait for GO, then press first (pressing early loses). <b>Button Mash:</b> press as many times as you can in 4 seconds. <b>Bullseye:</b> stop the moving marker on the center line. Each device times its own presses, so the connection doesn't make it unfair. First to ${o.flexTo} wins.`,
+  ctl: [['Press','<kbd>Space</kbd> or <kbd>Enter</kbd>','<kbd>A</kbd>','TAP button, or tap anywhere']]};
+
+/* ======================================================
+   LIGHT CYCLES: host runs the grid, the guest sends its wanted direction
+   ====================================================== */
+const Cycle = (() => {
+  const GW = 64, GH = 36, C = 20, W = GW*C, H = GH*C, HUD = 70;
+  const D = [[1,0],[0,1],[-1,0],[0,-1]];
+  const S = {};
+  const occ = new Uint8Array(GW*GH);
+  let P = [], rd = 0, sc = [0,0], ph = 'count', cd = 0, tick = 0.09, acc = 0, timer = 0, to = 3;
+  let want = null, curRd = -1, lastAl = [1,1], parts = [], shake = 0;
+  function newRound(){
+    rd++; occ.fill(0); tick = 0.09; acc = 0; ph = 'count'; cd = 2.4;
+    P = [{x:10, y:18, d:0, nd:null, a:1, pts:[[10,18]]}, {x:53, y:17, d:2, nd:null, a:1, pts:[[53,17]]}];
+    for (const p of P) occ[p.y*GW + p.x] = 1;
+  }
+  S.reset = o => {
+    to = (o && o.cycTo) || 3; want = null; curRd = -1; parts = []; lastAl = [1,1]; shake = 0;
+    if (role === 'host'){ sc = [0,0]; rd = 0; newRound(); }
+  };
+  const valid = (w, d) => w !== null && w !== undefined && w >= 0 && w < 4 && (w+2)%4 !== d;
+  function wantFrom(inp, d){
+    const h = inp.turn, v = inp.down - inp.up;
+    const hh = Math.abs(h) >= 0.5, vv = Math.abs(v) >= 0.5;
+    if (!hh && !vv) return null;
+    if (d % 2 === 0) return vv ? (v > 0 ? 1 : 3) : (h > 0 ? 0 : 2);
+    return hh ? (h > 0 ? 0 : 2) : (v > 0 ? 1 : 3);
+  }
+  function step(){
+    for (const p of P){ if (valid(p.nd, p.d) && p.nd !== p.d){ p.d = p.nd; p.pts.push([p.x, p.y]); } }
+    const nx = P.map(p => [p.x + D[p.d][0], p.y + D[p.d][1]]);
+    const crash = [0,0];
+    for (let i=0;i<2;i++){ const [x,y] = nx[i]; if (x<0 || y<0 || x>=GW || y>=GH || occ[y*GW+x]) crash[i] = 1; }
+    if (nx[0][0] === nx[1][0] && nx[0][1] === nx[1][1]) crash[0] = crash[1] = 1;
+    for (let i=0;i<2;i++){
+      if (crash[i]) P[i].a = 0;
+      else { P[i].x = nx[i][0]; P[i].y = nx[i][1]; occ[P[i].y*GW + P[i].x] = 1; }
+    }
+    if (crash[0] || crash[1]){ ph = 'end'; timer = 2.2; }
+  }
+  S.update = (dt, inp) => {
+    shake = Math.max(0, shake - dt*30);
+    for (let i=parts.length-1;i>=0;i--){ const p=parts[i]; p.life-=dt; if(p.life<=0){parts.splice(i,1);continue;} p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=Math.exp(-3*dt); p.vy*=Math.exp(-3*dt); }
+    if (role === 'host'){
+      if (curMd() !== 'play' || !other) return;
+      const w = wantFrom(inp, P[0].d); if (valid(w, P[0].d)) P[0].nd = w;
+      const om = latestOtherMe(); if (om && om.key === ep*100 + rd && valid(om.w, P[1].d)) P[1].nd = om.w;
+      if (ph === 'count'){ cd -= dt; if (cd <= 0) ph = 'play'; }
+      else if (ph === 'play'){
+        tick = Math.max(0.05, tick - dt*0.0015); acc += dt;
+        while (acc >= tick && ph === 'play'){ acc -= tick; step(); }
+      } else if (ph === 'end'){
+        timer -= dt;
+        if (timer <= 0){
+          if (P[0].a !== P[1].a) sc[P[0].a ? 0 : 1]++;
+          if (sc[0] >= to || sc[1] >= to){ md = 'over'; ph = 'over'; } else newRound();
+        }
+      }
+    } else {
+      const g = other && other.g; if (!g || !g.p) return;
+      if (g.rd !== curRd){ curRd = g.rd; want = null; }
+      if (curMd() !== 'play') return;
+      const w = wantFrom(inp, g.p[1].d); if (valid(w, g.p[1].d)) want = w;
+    }
+  };
+  S.g = () => role === 'host' ? {rd, sc, ph, cd:r1(cd), p:P.map(p => ({x:p.x, y:p.y, d:p.d, a:p.a, t:[].concat(...p.pts)}))} : null;
+  S.me = () => role === 'guest' ? {key: ep*100 + curRd, w: want} : null;
+  S.result = () => {
+    const s_ = role === 'host' ? sc : (other && other.g ? other.g.sc : [0,0]);
+    return {w: s_[0] >= s_[1] ? 0 : 1, body:`<p class="results"><span><span class="c1">Orange</span> ${s_[0]} · ${s_[1]} <span class="c2">Teal</span></span></p>`};
+  };
+  function view(){
+    if (role === 'host') return {rd, sc, ph, cd, p:P};
+    const g = other && other.g; if (!g || !g.p) return null;
+    return {rd:g.rd, sc:g.sc, ph:g.ph, cd:g.cd, p:g.p.map(q => { const pts = []; for (let i=0;i<q.t.length;i+=2) pts.push([q.t[i], q.t[i+1]]); return {x:q.x, y:q.y, d:q.d, a:q.a, pts}; })};
+  }
+  S.draw = () => {
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.fillStyle = '#0c0d0f'; ctx.fillRect(0,0,CW,CH);
+    const v = view();
+    if (!v){ ctx.font = `600 24px ${UI}`; ctx.fillStyle = COL.dim; ctx.textAlign = 'center'; ctx.fillText('Loading arena…', CW/2, CH/2); return; }
+    const al = v.p.map(p => p.a);
+    if (v.rd !== curRd && role === 'host'){ curRd = v.rd; lastAl = [1,1]; }
+    for (let i=0;i<2;i++){
+      if (lastAl[i] && !al[i]){
+        const p = v.p[i], cx = (p.x + D[p.d][0]*0.5 + 0.5)*C, cy = (p.y + D[p.d][1]*0.5 + 0.5)*C;
+        for (let n=0;n<40;n++){ const a = rand(0,Math.PI*2), sp = rand(60,360); parts.push({x:cx, y:cy, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:rand(.4,1), col: Math.random()<.5 ? (i ? COL.p2 : COL.p1) : '#f6e7c8', r:rand(2,6)}); }
+        shake = 8;
+      }
+    }
+    lastAl = al.slice();
+    const TOP = 58, s = Math.min(CW/(W+40), (CH-TOP)/(H+HUD+20));
+    const ox = (CW - W*s)/2, oy = TOP + (CH - TOP - (H+HUD)*s)/2;
+    const sx = shake ? rand(-shake,shake) : 0, sy = shake ? rand(-shake,shake) : 0;
+    ctx.setTransform(DPR*s,0,0,DPR*s,DPR*(ox+sx),DPR*(oy+sy));
+    ctx.textBaseline = 'alphabetic'; ctx.font = `400 46px ${DISP}`;
+    ctx.fillStyle = COL.p1; ctx.textAlign = 'left'; ctx.fillText('ORANGE ' + v.sc[0], 0, 44);
+    ctx.fillStyle = COL.p2; ctx.textAlign = 'right'; ctx.fillText(v.sc[1] + ' TEAL', W, 44);
+    ctx.font = `600 18px ${UI}`; ctx.fillStyle = COL.dim; ctx.textAlign = 'center';
+    const goalTo = role === 'host' ? to : (other && other.op ? other.op.cycTo : to);
+    ctx.fillText(`FIRST TO ${goalTo}  ·  ROUND ${v.rd}  ·  YOU ARE ${NAME[myId()].toUpperCase()}`, W/2, 38);
+    ctx.save(); ctx.translate(0, HUD);
+    ctx.fillStyle = '#101418'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = 'rgba(120,180,200,.07)'; ctx.lineWidth = 1;
+    for (let c=4;c<GW;c+=4){ ctx.beginPath(); ctx.moveTo(c*C,0); ctx.lineTo(c*C,H); ctx.stroke(); }
+    for (let r=4;r<GH;r+=4){ ctx.beginPath(); ctx.moveTo(0,r*C); ctx.lineTo(W,r*C); ctx.stroke(); }
+    ctx.strokeStyle = '#555a63'; ctx.lineWidth = 6; ctx.strokeRect(-3,-3,W+6,H+6);
+    for (let i=0;i<2;i++){
+      const p = v.p[i], col = i ? COL.p2 : COL.p1;
+      ctx.save();
+      ctx.strokeStyle = col; ctx.lineWidth = C*0.5; ctx.lineJoin = 'miter'; ctx.lineCap = 'square';
+      ctx.shadowColor = col; ctx.shadowBlur = 14;
+      ctx.beginPath();
+      p.pts.forEach((q, j) => { const x = (q[0]+0.5)*C, y = (q[1]+0.5)*C; j ? ctx.lineTo(x,y) : ctx.moveTo(x,y); });
+      ctx.lineTo((p.x+0.5)*C, (p.y+0.5)*C); ctx.stroke();
+      ctx.restore();
+      if (p.a){
+        ctx.fillStyle = '#f4efe4'; ctx.fillRect(p.x*C+2, p.y*C+2, C-4, C-4);
+        ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.strokeRect(p.x*C+2, p.y*C+2, C-4, C-4);
+      }
+      if (i === myId() && v.ph === 'count'){
+        ctx.fillStyle = col; ctx.font = `700 18px ${UI}`; ctx.textAlign = 'center';
+        ctx.fillText('YOU', (p.x+0.5)*C, p.y*C - 14);
+        const ax = (p.x+0.5)*C + D[p.d][0]*34, ay = (p.y+0.5)*C + D[p.d][1]*34;
+        ctx.save(); ctx.translate(ax, ay); ctx.rotate(p.d*Math.PI/2);
+        ctx.beginPath(); ctx.moveTo(10,0); ctx.lineTo(-6,-8); ctx.lineTo(-6,8); ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+    }
+    for (const p of parts){ ctx.globalAlpha = clamp(p.life,0,1); ctx.fillStyle = p.col; ctx.fillRect(p.x-p.r/2, p.y-p.r/2, p.r, p.r); }
+    ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (v.ph === 'count'){
+      ctx.font = `400 72px ${DISP}`; ctx.fillStyle = COL.chalk; ctx.fillText('ROUND ' + v.rd, W/2, H/2 - 50);
+      ctx.font = `400 96px ${DISP}`; ctx.fillText(String(Math.max(1, Math.ceil(v.cd))), W/2, H/2 + 60);
+    } else if (v.ph === 'end'){
+      const msg = al[0] !== al[1] ? (al[0] ? 'ORANGE' : 'TEAL') + ' SURVIVES' : 'DOUBLE CRASH';
+      ctx.font = `400 72px ${DISP}`; ctx.fillStyle = al[0] !== al[1] ? (al[0] ? COL.p1 : COL.p2) : COL.chalk; ctx.fillText(msg, W/2, H/2);
+    }
+    ctx.restore(); ctx.textBaseline = 'alphabetic';
+  };
+  return S;
+})();
+
+/* ======================================================
+   ROOFTOP RUN: each device runs its own runner on a shared seeded course
+   ====================================================== */
+const Run = (() => {
+  const GRAV = 2300, JV = -880, SPD = 380, RW = 26, RH = 48;
+  const S = {};
+  let course = null, built = -1, seed = 0, lng = 0, me = null, ph = 'count', cdn = 3, rt = 0, goT = 0, finishT = null, res = null, camX = 0, camY = 0;
+  function build(sd, long){
+    const rnd = mulberry(sd), L = long ? 9000 : 5000;
+    const blocks = [], hurd = [], cps = [];
+    let x = -300, y = 520;
+    blocks.push({x, y, w:900}); cps.push(60); x += 900;
+    let nextCp = 1600;
+    while (x < L){
+      let gap = 80 + rnd()*130;
+      const ny = clamp(y + (rnd()-0.5)*240, 300, 600);
+      if (ny < y - 60) gap = Math.min(gap, 150);
+      x += gap; y = ny;
+      const w = 220 + rnd()*420;
+      blocks.push({x, y, w});
+      if (w > 330 && rnd() < 0.45) hurd.push({x: x + w*(0.35 + rnd()*0.3), y: y-52, w:44, h:52});
+      if (x > nextCp){ cps.push(x + 40); nextCp += 1600; }
+      x += w;
+    }
+    x += 90 + rnd()*60;
+    blocks.push({x, y: clamp(y + (rnd()-0.5)*100, 340, 560), w:900});
+    const flagX = blocks[blocks.length-1].x + 320;
+    const far = [], near = [];
+    for (let fx = -1500; fx < flagX*0.3 + 2500; ){ const w = 60 + rnd()*140; far.push({x:fx, w, h:120 + rnd()*260}); fx += w + rnd()*20; }
+    for (let fx = -1500; fx < flagX*0.55 + 2500; ){ const w = 80 + rnd()*160; near.push({x:fx, w, h:80 + rnd()*200}); fx += w + 10 + rnd()*40; }
+    for (const b of blocks){ b.win = []; for (let wx = b.x + 18; wx < b.x + b.w - 30; wx += 46) for (let wy = b.y + 40; wy < b.y + 700; wy += 56) if (rnd() < 0.35) b.win.push([wx, wy]); }
+    return {blocks, hurd, cps, flagX, far, near};
+  }
+  function spawnAt(cx){ const b = course.blocks.find(b => cx >= b.x && cx <= b.x + b.w) || course.blocks[0]; return {x:cx, y:b.y}; }
+  function newMe(){ const p = spawnAt(course.cps[0] + (myId() ? 50 : 0)); camX = p.x; camY = p.y - 90; return {x:p.x, y:p.y, vx:0, vy:0, gr:true, coy:0, jb:0, cp:0, dead:0, done:0, time:0, f:1, an:0, pj:1}; }
+  function ensure(){
+    if (role !== 'guest' || !other || !other.g || other.g.sd === undefined) return;
+    if (other.g.sd !== built){ built = other.g.sd; lng = other.g.ln; course = build(built, lng); me = newMe(); }
+  }
+  S.reset = o => {
+    lng = o && o.runLen ? 1 : 0; ph = 'count'; cdn = 3; rt = 0; goT = 0; finishT = null; res = null;
+    if (role === 'host'){ seed = (Math.random()*1e9)|0; built = seed; course = build(seed, lng); me = newMe(); }
+    else { course = null; built = -1; me = null; }
+  };
+  const overlap = (ax, ay, s) => ax - RW/2 < s.x + s.w && ax + RW/2 > s.x && ay - RH < s.y + (s.h || 3000) && ay > s.y;
+  function solidsNear(x){
+    const out = [];
+    for (const b of course.blocks) if (b.x < x + 200 && b.x + b.w > x - 200) out.push(b);
+    for (const h of course.hurd) if (h.x < x + 200 && h.x + h.w > x - 200) out.push(h);
+    return out;
+  }
+  function stepRunner(c, inp, dt, canMove){
+    if (c.dead > 0){
+      c.dead -= dt;
+      if (c.dead <= 0){ const p = spawnAt(course.cps[c.cp]); c.x = p.x; c.y = p.y; c.vx = c.vy = 0; }
+      return;
+    }
+    const live = canMove && !c.done;
+    const mv = live ? inp.turn : 0;
+    const jumpHeld = live && (inp.fire || inp.up) ? 1 : 0;
+    if (jumpHeld && !c.pj) c.jb = 0.12;
+    c.pj = jumpHeld; c.jb = Math.max(0, c.jb - dt);
+    const acc = c.gr ? 2600 : 1500, target = mv*SPD;
+    if (c.vx < target) c.vx = Math.min(target, c.vx + acc*dt); else if (c.vx > target) c.vx = Math.max(target, c.vx - acc*dt);
+    if (mv) c.f = mv > 0 ? 1 : -1;
+    c.coy = c.gr ? 0.1 : Math.max(0, c.coy - dt);
+    if (c.jb > 0 && c.coy > 0){ c.vy = JV; c.jb = 0; c.coy = 0; c.gr = false; }
+    if (!jumpHeld && c.vy < -320) c.vy = -320;
+    c.vy = Math.min(c.vy + GRAV*dt, 1600);
+    const sol = solidsNear(c.x);
+    c.x += c.vx*dt;
+    for (const s of sol) if (overlap(c.x, c.y, s)){
+      if (c.vx > 0) c.x = s.x - RW/2 - 0.01; else if (c.vx < 0) c.x = s.x + s.w + RW/2 + 0.01;
+      c.vx = 0;
+    }
+    const py = c.y; c.y += c.vy*dt; c.gr = false;
+    for (const s of sol) if (overlap(c.x, c.y, s)){
+      if (c.vy >= 0 && py <= s.y + 0.5){ c.y = s.y; c.vy = 0; c.gr = true; }
+      else if (c.vy < 0){ c.y = s.y + (s.h || 3000) + RH; c.vy = 0; }
+    }
+    c.an += Math.abs(c.vx)*dt*0.035;
+    while (c.cp + 1 < course.cps.length && c.x >= course.cps[c.cp+1]) c.cp++;
+    if (c.y > 1300) c.dead = 0.9;
+    if (!c.done && c.x >= course.flagX){ c.done = 1; c.time = rt; }
+  }
+  S.update = (dt, inp, now) => {
+    ensure();
+    if (!course || !me) return;
+    if (curMd() !== 'play' || !other){ me.pj = (inp.fire || inp.up) ? 1 : 0; return; }
+    const prevPh = ph;
+    if (role === 'host'){ if (ph === 'count'){ cdn -= dt; if (cdn <= 0) ph = 'race'; } else if (ph === 'race') rt += dt; }
+    else { const g = other.g; if (!g) return; ph = g.ph; cdn = g.cd; if (ph === 'race'){ rt += dt; if (Math.abs(rt - g.rt) > 0.5) rt = g.rt; } }
+    if (prevPh === 'count' && ph === 'race') goT = 0.9;
+    goT = Math.max(0, goT - dt);
+    stepRunner(me, inp, dt, ph === 'race');
+    camX += ((me.x + 160*me.f) - camX)*Math.min(1, 4*dt);
+    camY += ((me.y - 90) - camY)*Math.min(1, 3*dt);
+    if (role === 'host'){
+      const o = latestOtherMe(), od = o && o.key === ep ? o : null;
+      if (finishT === null && (me.done || (od && od.done))) finishT = 10;
+      if (finishT !== null){
+        finishT -= dt;
+        if (finishT <= 0 || (me.done && od && od.done)){
+          const pack = c => c ? {d: c.done ? 1 : 0, t: r1(c.time*10)/10} : {d:0, t:0};
+          res = [pack(me), pack(od)]; md = 'over'; ph = 'over';
+        }
+      }
+    }
+  };
+  S.g = () => role === 'host' ? {sd:seed, ln:lng, ph, cd:r1(cdn), rt:r1(rt), res} : null;
+  S.me = () => me ? {key:ep, x:r1(me.x), y:r1(me.y), a:0, vx:Math.round(me.vx), f:me.f, gr:me.gr ? 1 : 0, dd:me.dead > 0 ? 1 : 0, done:me.done, time:r1(me.time*10)/10, an:r1(me.an)} : null;
+  const fmt = t => { const m = Math.floor(t/60), s = t - m*60; return m + ':' + (s<10?'0':'') + s.toFixed(2); };
+  S.result = () => {
+    const rs = role === 'host' ? res : (other && other.g ? other.g.res : null);
+    if (!rs) return {w:0, body:''};
+    const order = [0,1].sort((a,b) => (rs[a].d ? rs[a].t : 1e9) - (rs[b].d ? rs[b].t : 1e9));
+    const row = id => `<span><span class="${id ? 'c2' : 'c1'}">${NAME[id]}${id === myId() ? ' (you)' : ''}</span> · ${rs[id].d ? fmt(rs[id].t) : 'did not finish'}</span>`;
+    return {w:order[0], body:`<p class="results">${order.map(row).join('')}</p><p>${lng ? 'Long' : 'Short'} course</p>`};
+  };
+  function drawRunner(c, id, alpha, mine){
+    if (c.dd || c.dead > 0) return;
+    const col = id ? COL.p2 : COL.p1, dark = id ? COL.p2d : COL.p1d;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(c.x, c.y);
+    const f = c.f || 1, sw = c.gr ? Math.sin(c.an)*0.7 : 0.5;
+    ctx.strokeStyle = dark; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0,-18); ctx.lineTo(Math.sin(sw)*14*f, -2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,-18); ctx.lineTo(-Math.sin(sw)*14*f, -2); ctx.stroke();
+    ctx.fillStyle = col; rr(ctx, -10, -42, 20, 26, 6); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(0,-36); ctx.lineTo(-Math.sin(sw)*12*f, -24); ctx.stroke();
+    ctx.fillStyle = '#f0d9c0'; ctx.beginPath(); ctx.arc(2*f, -50, 9, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = dark; ctx.fillRect(-9, -60, 18, 6);
+    if (mine){ ctx.fillStyle = col; ctx.font = `700 16px ${UI}`; ctx.textAlign = 'center'; ctx.fillText('YOU', 0, -68); }
+    ctx.restore();
+  }
+  S.draw = now => {
+    ensure();
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    const sky = ctx.createLinearGradient(0,0,0,CH); sky.addColorStop(0,'#141826'); sky.addColorStop(1,'#3a2740');
+    ctx.fillStyle = sky; ctx.fillRect(0,0,CW,CH);
+    if (!course || !me){ ctx.font = `600 24px ${UI}`; ctx.fillStyle = COL.dim; ctx.textAlign = 'center'; ctx.fillText('Building the course…', CW/2, CH/2); return; }
+    const z = clamp(CH/760, 0.55, 1.4);
+    ctx.fillStyle = 'rgba(236,231,220,.85)'; ctx.beginPath(); ctx.arc(CW*0.78, CH*0.2, 34*z, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#1c2030';
+    for (const b of course.far){ const x = CW/2 + (b.x - camX*0.25)*z*0.7; if (x > CW || x + b.w*z*0.7 < 0) continue; ctx.fillRect(x, CH*0.8 - b.h*z*0.7, b.w*z*0.7, b.h*z*0.7 + CH); }
+    ctx.fillStyle = '#242a3a';
+    for (const b of course.near){ const x = CW/2 + (b.x - camX*0.5)*z*0.85; if (x > CW || x + b.w*z*0.85 < 0) continue; ctx.fillRect(x, CH*0.9 - b.h*z*0.85, b.w*z*0.85, b.h*z*0.85 + CH); }
+    ctx.setTransform(DPR*z, 0, 0, DPR*z, DPR*(CW/2 - camX*z), DPR*(CH*0.55 - camY*z));
+    const vl = camX - CW/2/z - 50, vr = camX + CW/2/z + 50;
+    for (const b of course.blocks){
+      if (b.x > vr || b.x + b.w < vl) continue;
+      ctx.fillStyle = '#2b2f38'; ctx.fillRect(b.x, b.y, b.w, 1400);
+      ctx.fillStyle = '#3d424e'; ctx.fillRect(b.x - 6, b.y, b.w + 12, 10);
+      ctx.fillStyle = 'rgba(242,201,76,.5)'; for (const w of b.win) ctx.fillRect(w[0], w[1], 14, 18);
+    }
+    for (const h of course.hurd){
+      if (h.x > vr || h.x + h.w < vl) continue;
+      ctx.fillStyle = '#5b616b'; ctx.fillRect(h.x, h.y, h.w, h.h);
+      ctx.fillStyle = COL.warn; ctx.fillRect(h.x, h.y, h.w, 7);
+      ctx.strokeStyle = '#474c55'; ctx.lineWidth = 3; ctx.strokeRect(h.x+6, h.y+14, h.w-12, h.h-20);
+    }
+    course.cps.forEach((cx, i) => {
+      if (i === 0 || cx < vl || cx > vr) return;
+      const p = spawnAt(cx), got = me.cp >= i;
+      ctx.strokeStyle = '#8a8f99'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx, p.y); ctx.lineTo(cx, p.y - 74); ctx.stroke();
+      ctx.fillStyle = got ? '#7fd36b' : COL.chalk; ctx.beginPath(); ctx.moveTo(cx, p.y - 74); ctx.lineTo(cx + 30, p.y - 64); ctx.lineTo(cx, p.y - 54); ctx.closePath(); ctx.fill();
+    });
+    const fp = spawnAt(course.flagX);
+    ctx.fillStyle = '#8a8f99'; ctx.fillRect(course.flagX - 3, fp.y - 150, 6, 150);
+    for (let r=0;r<4;r++) for (let c=0;c<6;c++){ ctx.fillStyle = (r+c)%2 ? '#111' : '#f4efe4'; ctx.fillRect(course.flagX + 3 + c*12, fp.y - 150 + r*12, 12, 12); }
+    const id = myId(), rm = remoteMe(now), om = rm && rm.key === ep ? rm : null;
+    if (om) drawRunner(om, 1-id, 0.55, false);
+    drawRunner(me, id, 1, true);
+    // HUD in screen space
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    const col = id ? COL.p2 : COL.p1, fs = clamp(CW/34, 20, 34), pad = 18, top = 64;
+    const lo = latestOtherMe(), od = lo && lo.key === ep ? lo : null;
+    const prog = c => c ? (c.done ? 1e9 - c.time : c.x) : -1e9;
+    const pos = prog(me) >= prog(od) ? 1 : 2;
+    ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(12,13,15,.6)'; rr(ctx, pad-8, top-6, fs*6.6, fs*2.6, 4); ctx.fill();
+    ctx.font = `400 ${fs*1.15}px ${DISP}`; ctx.fillStyle = col; ctx.fillText(pos === 1 ? '1st' : '2nd', pad, top-2);
+    ctx.font = `600 ${fs*0.75}px ${UI}`; ctx.fillStyle = COL.chalk; ctx.fillText(fmt(me.done ? me.time : rt), pad + fs*2.6, top + fs*0.15);
+    const bw = clamp(CW - 520, 180, 520), bx = CW/2 - bw/2, by = 26, x0 = course.cps[0], span = course.flagX - x0;
+    ctx.fillStyle = 'rgba(12,13,15,.6)'; rr(ctx, bx - 10, by - 12, bw + 20, 24, 12); ctx.fill();
+    ctx.fillStyle = '#3d424e'; ctx.fillRect(bx, by - 2, bw, 4);
+    ctx.fillStyle = COL.chalk; ctx.fillRect(bx + bw - 2, by - 9, 4, 18);
+    const mark = (c, cc) => { const t = clamp((c.x - x0)/span, 0, 1); ctx.fillStyle = cc; ctx.beginPath(); ctx.arc(bx + t*bw, by, 7, 0, Math.PI*2); ctx.fill(); };
+    if (od) mark(od, id ? COL.p1 : COL.p2);
+    mark(me, col);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (ph === 'count'){ ctx.font = `400 ${fs*4}px ${DISP}`; ctx.fillStyle = COL.chalk; ctx.fillText(String(Math.max(1, Math.ceil(cdn))), CW/2, CH*0.34); }
+    else if (goT > 0){ ctx.globalAlpha = Math.min(1, goT*2); ctx.font = `400 ${fs*4}px ${DISP}`; ctx.fillStyle = '#7fd36b'; ctx.fillText('GO', CW/2, CH*0.34); ctx.globalAlpha = 1; }
+    if (me.done){ ctx.font = `400 ${fs*2}px ${DISP}`; ctx.fillStyle = col; ctx.fillText('FINISHED ' + (pos === 1 ? '1st' : '2nd'), CW/2, CH*0.3); }
+    else if (me.dead > 0){ ctx.font = `400 ${fs*1.6}px ${DISP}`; ctx.fillStyle = COL.warn; ctx.fillText('BACK TO THE LAST FLAG', CW/2, CH*0.3); }
+    ctx.textBaseline = 'alphabetic';
+  };
+  return S;
+})();
+
+/* ======================================================
+   REFLEX DUEL: host runs rounds; each device times its own presses
+   ====================================================== */
+const Reflex = (() => {
+  const S = {};
+  const NAMES = ['Quick Draw', 'Button Mash', 'Bullseye'];
+  const HINT = ['Wait for GO, then press as fast as you can. Pressing early loses the round.', 'Press as many times as you can in 4 seconds.', 'Stop the moving marker on the center line.'];
+  let rn = 0, k = 0, ph = 'intro', timer = 0, el = 0, go = 0, goDelay = 0, goEl = 0, sc = [0,0], to = 4, res = null, lastK = -1;
+  let lrn = -1, rep = null, startT = null, goT = null, cnt = 0, prevF = 1, stopPos = null;
+  function next(){ rn++; let nk; do { nk = Math.floor(Math.random()*3); } while (nk === lastK); lastK = nk; k = nk; ph = 'intro'; timer = 3; el = 0; go = 0; res = null; }
+  S.reset = o => { to = (o && o.flexTo) || 4; lrn = -1; rep = null; prevF = 1; if (role === 'host'){ sc = [0,0]; rn = 0; lastK = -1; next(); } };
+  const view = () => role === 'host' ? {rn, k, ph, go, sc, res, t:timer} : (other && other.g && other.g.rn !== undefined ? other.g : null);
+  const barPos = t => 0.5 + 0.47*Math.cos(2.3*t + 0.45*t*t);
+  function local(g, inp, now){
+    if (g.rn !== lrn){ lrn = g.rn; rep = null; startT = null; goT = null; cnt = 0; stopPos = null; }
+    const presses = takeTap(), edge = presses > 0;
+    if (g.ph !== 'play' || rep) return;
+    if (startT === null) startT = now;
+    const t = (now - startT)/1000;
+    if (g.k === 0){ if (g.go && goT === null) goT = now; if (edge) rep = goT === null ? {f:1, v:0} : {f:0, v:Math.round(now - goT)}; }
+    else if (g.k === 1){ if (t < 4){ cnt += presses; } else rep = {f:0, v:cnt}; }
+    else { if (edge && t > 0.4){ stopPos = barPos(t); rep = {f:0, v:Math.round(Math.abs(stopPos - 0.5)*2000)/10}; } else if (t > 6.5) rep = {f:0, v:100}; }
+  }
+  function txt(r){
+    if (k === 0) return !r ? 'no press' : r.f ? 'too early' : r.v + ' ms';
+    if (k === 1) return (r ? r.v : 0) + ' taps';
+    return !r || r.v >= 100 ? 'no stop' : r.v + '% off center';
+  }
+  function decide(a, b){
+    let w = -1;
+    if (k === 0){
+      const fa = a && a.f, fb = b && b.f;
+      if (fa && !fb) w = 1; else if (fb && !fa) w = 0;
+      else if (!fa && !fb){ const ta = a ? a.v : 1e9, tb = b ? b.v : 1e9; if (ta < tb) w = 0; else if (tb < ta) w = 1; }
+    } else if (k === 1){ const ca = a ? a.v : 0, cb = b ? b.v : 0; w = ca > cb ? 0 : cb > ca ? 1 : -1; }
+    else { const ea = a ? a.v : 100, eb = b ? b.v : 100; w = ea < eb ? 0 : eb < ea ? 1 : -1; }
+    if (w >= 0) sc[w]++;
+    res = {w, t:[txt(a), txt(b)]}; ph = 'result'; timer = 3.2;
+  }
+  function hostFlow(dt){
+    if (ph === 'intro'){ timer -= dt; if (timer <= 0){ ph = 'play'; el = 0; go = 0; goDelay = 1.6 + Math.random()*2.6; } }
+    else if (ph === 'play'){
+      el += dt;
+      const a = lrn === rn ? rep : null, om = latestOtherMe(), b = om && om.key === ep*100 + rn ? om.r : null;
+      if (k === 0){ if (!go && el >= goDelay){ go = 1; goEl = el; } if ((a && a.f) || (b && b.f) || (a && b) || (go && el - goEl > 2.5)) decide(a, b); }
+      else if (k === 1){ if ((a && b) || el > 7.5) decide(a, b); }
+      else if ((a && b) || el > 9) decide(a, b);
+    } else if (ph === 'result'){
+      timer -= dt;
+      if (timer <= 0){ if (sc[0] >= to || sc[1] >= to){ md = 'over'; ph = 'over'; } else next(); }
+    }
+  }
+  S.update = (dt, inp, now) => {
+    if (curMd() !== 'play' || !other){ prevF = inp.fire ? 1 : 0; return; }
+    const g = view(); if (!g) return;
+    local(g, inp, now);
+    if (role === 'host') hostFlow(dt);
+  };
+  S.g = () => role === 'host' ? {rn, k, ph, go, sc, res, t:r1(timer)} : null;
+  S.me = () => ({key: ep*100 + lrn, r: rep});
+  S.result = () => {
+    const s_ = role === 'host' ? sc : (other && other.g ? other.g.sc : [0,0]);
+    return {w: s_[0] >= s_[1] ? 0 : 1, body:`<p class="results"><span><span class="c1">Orange</span> ${s_[0]} · ${s_[1]} <span class="c2">Teal</span></span></p>`};
+  };
+  S.draw = now => {
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.fillStyle = '#141518'; ctx.fillRect(0,0,CW,CH);
+    const g = view();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (!g){ ctx.font = `600 24px ${UI}`; ctx.fillStyle = COL.dim; ctx.fillText('Getting ready…', CW/2, CH/2); return; }
+    const id = myId(), col = id ? COL.p2 : COL.p1, big = Math.min(CW, CH);
+    const sfs = clamp(CW/26, 28, 48);
+    ctx.font = `400 ${sfs}px ${DISP}`;
+    ctx.textAlign = 'left'; ctx.fillStyle = COL.p1; ctx.fillText('ORANGE ' + g.sc[0], 24, 90);
+    ctx.textAlign = 'right'; ctx.fillStyle = COL.p2; ctx.fillText(g.sc[1] + ' TEAL', CW - 24, 90);
+    ctx.textAlign = 'center'; ctx.font = `600 ${clamp(CW/60, 14, 18)}px ${UI}`; ctx.fillStyle = COL.dim;
+    const goalTo = role === 'host' ? to : (other && other.op ? other.op.flexTo : to);
+    ctx.fillText(`FIRST TO ${goalTo}  ·  ROUND ${g.rn}  ·  YOU ARE ${NAME[id].toUpperCase()}`, CW/2, 130);
+    const cy = CH*0.55;
+    ctx.font = `400 ${clamp(big*0.09, 36, 76)}px ${DISP}`; ctx.fillStyle = COL.chalk;
+    ctx.fillText(NAMES[g.k], CW/2, cy - big*0.27);
+    ctx.font = `600 ${clamp(CW/52, 16, 24)}px ${UI}`; ctx.fillStyle = COL.dim;
+    ctx.fillText(HINT[g.k], CW/2, cy - big*0.19);
+    const t = startT !== null && lrn === g.rn ? (now - startT)/1000 : 0;
+    if (g.ph === 'intro'){
+      ctx.font = `400 ${clamp(big*0.18, 60, 150)}px ${DISP}`; ctx.fillStyle = COL.chalk;
+      ctx.fillText(String(Math.max(1, Math.ceil(g.t))), CW/2, cy + big*0.05);
+    } else if (g.ph === 'play'){
+      if (g.k === 0){
+        const r = big*0.17, seen = goT !== null && lrn === g.rn;
+        ctx.fillStyle = rep ? (rep.f ? '#5a2a2a' : '#2b4a2b') : seen ? '#7fd36b' : '#8a3434';
+        ctx.beginPath(); ctx.arc(CW/2, cy + big*0.06, r, 0, Math.PI*2); ctx.fill();
+        ctx.font = `400 ${clamp(big*0.08, 32, 72)}px ${DISP}`; ctx.fillStyle = COL.chalk;
+        ctx.fillText(rep ? (rep.f ? 'TOO EARLY' : rep.v + ' ms') : seen ? 'GO!' : 'WAIT…', CW/2, cy + big*0.06);
+      } else if (g.k === 1){
+        ctx.font = `400 ${clamp(big*0.2, 70, 170)}px ${DISP}`; ctx.fillStyle = col;
+        ctx.fillText(String(rep ? rep.v : cnt), CW/2, cy + big*0.04);
+        const bw = Math.min(CW*0.6, 600), left = rep ? 0 : clamp(1 - t/4, 0, 1);
+        ctx.fillStyle = '#30333a'; ctx.fillRect(CW/2 - bw/2, cy + big*0.17, bw, 12);
+        ctx.fillStyle = COL.warn; ctx.fillRect(CW/2 - bw/2, cy + big*0.17, bw*left, 12);
+        ctx.font = `600 22px ${UI}`; ctx.fillStyle = COL.dim; ctx.fillText(rep ? 'Done. Waiting for the other player…' : 'TAP! TAP! TAP!', CW/2, cy + big*0.24);
+      } else {
+        const bw = Math.min(CW*0.75, 820), x0 = CW/2 - bw/2, yy = cy + big*0.05;
+        ctx.fillStyle = '#30333a'; rr(ctx, x0, yy - 14, bw, 28, 14); ctx.fill();
+        ctx.fillStyle = 'rgba(127,211,107,.35)'; ctx.fillRect(CW/2 - bw*0.03, yy - 14, bw*0.06, 28);
+        ctx.fillStyle = COL.chalk; ctx.fillRect(CW/2 - 2, yy - 34, 4, 68);
+        const p = rep ? (stopPos === null ? 0.5 : stopPos) : barPos(t);
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x0 + p*bw, yy, 18, 0, Math.PI*2); ctx.fill();
+        if (rep){ ctx.font = `600 24px ${UI}`; ctx.fillStyle = COL.chalk; ctx.fillText(rep.v >= 100 ? 'Too slow' : `${rep.v}% off center. Waiting…`, CW/2, yy + 70); }
+      }
+    } else if (g.ph === 'result' && g.res){
+      const w = g.res.w;
+      ctx.font = `400 ${clamp(big*0.08, 32, 70)}px ${DISP}`;
+      ctx.fillStyle = w < 0 ? COL.chalk : w ? COL.p2 : COL.p1;
+      ctx.fillText(w < 0 ? 'DRAW' : (w === id ? 'YOU TAKE IT' : NAME[w].toUpperCase() + ' TAKES IT'), CW/2, cy);
+      ctx.font = `600 ${clamp(CW/44, 18, 28)}px ${UI}`;
+      ctx.fillStyle = COL.p1; ctx.fillText('Orange: ' + g.res.t[0], CW/2 - Math.min(CW*0.2, 220), cy + big*0.12);
+      ctx.fillStyle = COL.p2; ctx.fillText('Teal: ' + g.res.t[1], CW/2 + Math.min(CW*0.2, 220), cy + big*0.12);
+    }
+    ctx.textBaseline = 'alphabetic';
+  };
+  return S;
+})();
+
 /* ---------- lobby wiring ---------- */
 let game = null;
 function syncSegs(){
@@ -1368,7 +1905,7 @@ function lobbyTick(){
 function guestFollow(){
   if (!other) return;
   const sc = other.sc;
-  if ((sc === 'tank' || sc === 'race' || sc === 'hockey') && (scene !== sc || ep !== other.ep)){
+  if (GAME_IDS.includes(sc) && (scene !== sc || ep !== other.ep)){
     ep = other.ep;
     if (scene !== sc) enterGame(sc);
     buf = buf.slice(-2);
@@ -1392,6 +1929,7 @@ function frame(t){
     if (role === 'guest') guestFollow(); else hostHandleReq();
   }
   if (game && inGame()){
+    if (curMd() !== 'play') tapSeen = taps;
     const m = curMd();
     const pauseHit = pressed.has('KeyP') || padEdge.start;
     if (leaveArm && performance.now() - leaveArm >= 3000){ leaveArm = 0; setLeaveLabel(); }
