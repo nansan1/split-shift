@@ -72,7 +72,7 @@ button,select,input{font:inherit;color:inherit}
 
 <main class="hub" id="hub">
   <header class="mast">
-    <span class="label">Two devices, one game · version 2.3</span>
+    <span class="label">Two devices, one game · version 2.4</span>
     <h1><span class="a">Split</span> <span class="b">Shift</span> Link</h1>
     <p>One device hosts, the other joins with a four-digit code. Each player gets their own full screen, and every game starts with a how-to-play screen. No sign-in needed. Both devices just need this file open and an internet connection.</p>
   </header>
@@ -212,18 +212,18 @@ button,select,input{font:inherit;color:inherit}
         </div>
       </article>
       <article class="bay">
-        <svg viewBox="0 0 400 190" role="img" aria-label="Two bumper cars on a round platform">
+        <svg viewBox="0 0 400 190" role="img" aria-label="Two discs pushing each other inside a round ring">
           <rect width="400" height="190" fill="#0a0b0d"/>
-          <ellipse cx="204" cy="101" rx="150" ry="80" fill="#000" fill-opacity=".5"/>
-          <ellipse cx="200" cy="95" rx="150" ry="80" fill="#2f3239"/>
-          <ellipse cx="200" cy="95" rx="146" ry="76" fill="none" stroke="#ece7dc" stroke-width="5"/>
-          <g transform="translate(150 95)"><circle r="26" fill="#1b1c20"/><rect x="-20" y="-17" width="40" height="34" rx="9" fill="#ff8a2a"/><rect x="10" y="-8" width="6" height="16" fill="#f4efe4"/></g>
-          <g transform="translate(236 88) rotate(200)"><circle r="26" fill="#1b1c20"/><rect x="-20" y="-17" width="40" height="34" rx="9" fill="#3cc5d4"/><rect x="10" y="-8" width="6" height="16" fill="#f4efe4"/></g>
-          <path d="M178 80 l10 -10 M182 96 l14 -2 M178 110 l10 10" stroke="#f2c94c" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="204" cy="101" r="84" fill="#000" fill-opacity=".5"/>
+          <circle cx="200" cy="95" r="84" fill="#2a2d33"/><circle cx="200" cy="95" r="76" fill="#16303a"/>
+          <circle cx="200" cy="95" r="75" fill="none" stroke="#ece7dc" stroke-width="3"/>
+          <circle cx="178" cy="98" r="19" fill="#ff8a2a"/><circle cx="178" cy="98" r="8" fill="#b85f17"/>
+          <circle cx="216" cy="88" r="19" fill="#3cc5d4"/><circle cx="216" cy="88" r="8" fill="#23838e"/>
+          <path d="M243 80 l14 -6 M245 92 l15 0" stroke="#f2c94c" stroke-width="4" stroke-linecap="round"/>
         </svg>
         <div class="bay-body">
           <h3>Sumo Bumpers</h3>
-          <p>Shared arena. Bump the other car off the round platform. Boost for a hard shove. The ring shrinks as the round goes on.</p>
+          <p>Shared ring on both screens. Move your disc like an air hockey paddle and shove the other player out of the ring.</p>
           <div class="opt"><span class="label">First to</span><div class="seg" data-opt="sumoTo"><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="7">7</button></div></div>
           <button class="big" type="button" data-play="sumo">Start sumo bumpers</button>
         </div>
@@ -268,9 +268,7 @@ button,select,input{font:inherit;color:inherit}
           <tr class="group"><th colspan="4">Reflex Duel</th></tr>
           <tr><th>Press</th><td><kbd>Space</kbd> or <kbd>Enter</kbd></td><td><kbd>A</kbd></td><td>TAP button, or tap anywhere</td></tr>
           <tr class="group"><th colspan="4">Sumo Bumpers</th></tr>
-          <tr><th>Drive</th><td><kbd>W</kbd> <kbd>S</kbd> or <kbd>↑</kbd> <kbd>↓</kbd></td><td>Left stick, RT / LT</td><td>Stick up and down</td></tr>
-          <tr><th>Turn</th><td><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></td><td>Left stick</td><td>Stick left and right</td></tr>
-          <tr><th>Boost</th><td><kbd>Space</kbd>, <kbd>/</kbd> or <kbd>Enter</kbd></td><td><kbd>A</kbd> or <kbd>RB</kbd></td><td>BOOST button</td></tr>
+          <tr><th>Move</th><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows, or drag with the mouse</td><td>Left stick or D-pad</td><td>Drag your finger on the screen</td></tr>
           <tr class="group"><th colspan="4">Anytime (either player)</th></tr>
           <tr><th>Ready (how-to screen)</th><td><kbd>Space</kbd> or <kbd>Enter</kbd></td><td><kbd>A</kbd></td><td>I'm ready button</td></tr>
           <tr><th>Leave game early</th><td><kbd>L</kbd> twice</td><td><kbd>Back</kbd> / <kbd>View</kbd> twice</td><td>Leave game button, tap twice</td></tr>
@@ -444,17 +442,16 @@ jz.addEventListener('pointerdown', e => { e.preventDefault(); joyId = e.pointerI
 jz.addEventListener('pointermove', e => { if (e.pointerId === joyId) joyMove(e); });
 jz.addEventListener('pointerup', joyEnd); jz.addEventListener('pointercancel', joyEnd);
 let dragId = null;
-cv.addEventListener('pointerdown', e => { if (scene === 'reflex'){ e.preventDefault(); touch.fire = 1; taps++; return; } if (scene !== 'hockey') return; e.preventDefault(); dragId = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch(_){} touch.drag = {x:e.clientX, y:e.clientY}; });
+cv.addEventListener('pointerdown', e => { if (scene === 'reflex'){ e.preventDefault(); touch.fire = 1; taps++; return; } if (scene !== 'hockey' && scene !== 'sumo') return; e.preventDefault(); dragId = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch(_){} touch.drag = {x:e.clientX, y:e.clientY}; });
 cv.addEventListener('pointermove', e => { if (e.pointerId === dragId) touch.drag = {x:e.clientX, y:e.clientY}; });
 const dragEnd = e => { if (scene === 'reflex') touch.fire = 0; if (e.pointerId === dragId){ dragId = null; touch.drag = null; } };
 cv.addEventListener('pointerup', dragEnd); cv.addEventListener('pointercancel', dragEnd);
 function setTouchButtons(kind){
   const box = $('#tbtns');
-  $('#joyZone').hidden = kind === 'hockey' || kind === 'reflex';
+  $('#joyZone').hidden = kind === 'hockey' || kind === 'sumo' || kind === 'reflex';
   box.innerHTML = kind === 'tank' ? '<button type="button" data-k="fire">FIRE</button>'
     : kind === 'race' ? '<button type="button" class="sm" data-k="brake">BRAKE</button><button type="button" data-k="gas">GAS</button>'
     : kind === 'run' ? '<button type="button" data-k="fire">JUMP</button>'
-    : kind === 'sumo' ? '<button type="button" data-k="fire">BOOST</button>'
     : kind === 'reflex' ? '<button type="button" class="huge" data-k="fire">TAP</button>'
     : '';
   box.querySelectorAll('button').forEach(b => {
@@ -1901,135 +1898,127 @@ const Reflex = (() => {
 })();
 
 HELP.sumo = {name:'Sumo Bumpers',
-  goal: o => `Knock the other bumper car off the platform. Use BOOST for a hard shove (it recharges in 2 seconds). After a few seconds the platform starts shrinking, so stay near the middle. Last car on the platform wins the round. First to ${o.sumoTo} rounds wins.`,
-  ctl: [['Drive','<kbd>W</kbd> <kbd>S</kbd> or <kbd>↑</kbd> <kbd>↓</kbd>','Left stick, RT / LT','Stick up and down'],
-        ['Turn','<kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd>','Left stick','Stick left and right'],
-        ['Boost','<kbd>Space</kbd>, <kbd>/</kbd> or <kbd>Enter</kbd>','<kbd>A</kbd> or <kbd>RB</kbd>','BOOST button']]};
+  goal: o => `Push the other player out of the ring. You move your disc directly, like an air hockey paddle. Run into the other disc to shove it: the faster you hit, the farther it flies, and keep pushing to drive it toward the edge. If the center of your disc leaves the ring, you lose the round. First to ${o.sumoTo} rounds wins.`,
+  ctl: [['Move','<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows, or drag with the mouse','Left stick or D-pad','Drag your finger on the screen']]};
 
 /* ======================================================
-   SUMO BUMPERS: host runs the physics for both cars; the guest sends its controls
+   SUMO BUMPERS: each device moves its own disc (like the hockey paddle);
+   each device takes the knock-back from the other disc itself
    ====================================================== */
 const Sumo = (() => {
-  const W = 900, H = 900, HUD = 70, CR = 36, AR0 = 340, ARMIN = 170;
+  const W = 760, H = 760, HUD = 70, RR = 250, PR = 40;
   const S = {};
-  let cars = [], rd = 0, sc = [0,0], ph = 'count', cd = 0, timer = 0, el = 0, ar = AR0, to = 3;
-  let bN = 0, seenB = 0, curRd = -1, lastFall = [0,0], parts = [], shake = 0;
-  const spawn = id => ({x: W/2 + (id ? 150 : -150), y: H/2, a: id ? Math.PI : 0, vx:0, vy:0, fall:0, bc:0, bt:0});
-  function newRound(){ rd++; cars = [spawn(0), spawn(1)]; ph = 'count'; cd = 2.4; el = 0; ar = AR0; }
+  let me = null, kb = {x:0, y:0}, cvel = {x:0, y:0}, rd = 0, sc = [0,0], ph = 'count', cd = 0, timer = 0, to = 3;
+  let fl = [0,0], curRd = -1, myFell = 0, fallT = 0, otherFallT = 0, parts = [], shake = 0, hitT = 0;
+  const view = {s:1, x0:0, y0:0};
+  const spawn = id => ({x: W/2 + (id ? 120 : -120), y: H/2});
+  function newRound(){ rd++; ph = 'count'; cd = 2.2; fl = [0,0]; }
   S.reset = o => {
-    to = (o && o.sumoTo) || 3; bN = 0; seenB = 0; curRd = -1; lastFall = [0,0]; parts = []; shake = 0;
+    to = (o && o.sumoTo) || 3; curRd = -1; parts = []; shake = 0; me = null;
     if (role === 'host'){ sc = [0,0]; rd = 0; newRound(); }
   };
-  function drive(c, t, u, d, boost, dt){
-    if (c.fall) return;
-    c.a += clamp(t,-1,1)*3.3*dt;
-    const hx = Math.cos(c.a), hy = Math.sin(c.a), th = clamp(u,0,1) - 0.65*clamp(d,0,1);
-    c.vx += hx*th*760*dt; c.vy += hy*th*760*dt;
-    c.bc = Math.max(0, c.bc - dt); c.bt = Math.max(0, c.bt - dt);
-    if (boost && c.bc <= 0){ c.vx += hx*600; c.vy += hy*600; c.bc = 2; c.bt = 0.35; }
+  function ensureRound(r){
+    if (r === curRd || r === undefined) return;
+    curRd = r; const p = spawn(myId());
+    me = {x:p.x, y:p.y, vx:0, vy:0}; kb = {x:0, y:0}; cvel = {x:0, y:0};
+    myFell = 0; fallT = 0; otherFallT = 0;
   }
-  function physics(dt){
-    for (const c of cars){
-      const f = Math.exp(-(c.fall ? 0.6 : 2.1)*dt); c.vx *= f; c.vy *= f;
-      c.x += c.vx*dt; c.y += c.vy*dt;
-      if (c.fall) c.fall += dt;
-    }
-    const [p, q] = cars;
-    if (!p.fall && !q.fall){
-      const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx,dy);
-      if (d < CR*2 && d > 0){
-        const nx = dx/d, ny = dy/d, push = (CR*2 - d)/2;
-        p.x -= nx*push; p.y -= ny*push; q.x += nx*push; q.y += ny*push;
-        const rel = (q.vx - p.vx)*nx + (q.vy - p.vy)*ny;
-        if (rel < 0){
-          const j = -(1 + 1.15)*rel/2;
-          p.vx -= j*nx; p.vy -= j*ny; q.vx += j*nx; q.vy += j*ny;
-          shake = Math.min(8, Math.abs(rel)/90);
+  function otherNow(now){
+    const m = latestOtherMe();
+    if (!m || m.key !== ep*100 + curRd) return null;
+    const age = Math.min(0.08, (now - otherRecvT)/1000);
+    return {x: m.x + (m.f ? 0 : m.vx*age), y: m.y + (m.f ? 0 : m.vy*age), vx:m.vx, vy:m.vy, f:m.f};
+  }
+  function burst(x, y, col, n){ for (let i=0;i<n;i++){ const a = rand(0,Math.PI*2), sp = rand(60,320); parts.push({x, y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:rand(.4,1), col, r:rand(3,7)}); } }
+  function move(dt, inp, now, canMove){
+    const px = me.x, py = me.y;
+    if (myFell){ fallT += dt; me.x += me.vx*dt; me.y += me.vy*dt; me.vx *= Math.exp(-2*dt); me.vy *= Math.exp(-2*dt); return; }
+    if (canMove){
+      if (touch.drag){
+        const tx = (touch.drag.x - view.x0)/view.s, ty = (touch.drag.y - view.y0)/view.s;
+        let vx = (tx - me.x)/Math.max(dt, 1/120), vy = (ty - me.y)/Math.max(dt, 1/120);
+        const m = Math.hypot(vx, vy), max = 640;
+        if (m > max){ vx *= max/m; vy *= max/m; }
+        cvel.x = vx; cvel.y = vy;
+      } else {
+        let ax = inp.turn, ay = inp.down - inp.up;
+        const m = Math.hypot(ax, ay); if (m > 1){ ax /= m; ay /= m; }
+        cvel.x += (ax*560 - cvel.x)*Math.min(1, 9*dt);
+        cvel.y += (ay*560 - cvel.y)*Math.min(1, 9*dt);
+      }
+    } else { cvel.x *= Math.exp(-8*dt); cvel.y *= Math.exp(-8*dt); }
+    const kd = Math.exp(-2.6*dt); kb.x *= kd; kb.y *= kd;
+    me.x += (cvel.x + kb.x)*dt; me.y += (cvel.y + kb.y)*dt;
+    const o = otherNow(now);
+    if (o && !o.f){
+      const dx = me.x - o.x, dy = me.y - o.y, d = Math.hypot(dx, dy);
+      if (d < PR*2 && d > 0){
+        const nx = dx/d, ny = dy/d;
+        me.x = o.x + nx*PR*2; me.y = o.y + ny*PR*2;
+        const mine = (cvel.x + kb.x)*nx + (cvel.y + kb.y)*ny;   // my speed away from them
+        const theirs = o.vx*nx + o.vy*ny;                        // their speed toward me
+        const target = Math.max(theirs, 0)*1.25 + 70;
+        if (target > mine){
+          kb.x += nx*(target - mine); kb.y += ny*(target - mine);
+          if (target - mine > 250 && hitT <= 0){ shake = Math.min(9, (target - mine)/90); hitT = 0.15; }
         }
       }
     }
-    for (const c of cars) if (!c.fall && Math.hypot(c.x - W/2, c.y - H/2) > ar + CR*0.25) c.fall = 0.001;
+    const km = Math.hypot(kb.x, kb.y); if (km > 1300){ kb.x *= 1300/km; kb.y *= 1300/km; }
+    me.x = clamp(me.x, -200, W + 200); me.y = clamp(me.y, -200, H + 200);
+    if (dt > 0){ me.vx = (me.x - px)/dt; me.vy = (me.y - py)/dt; }
+    if (Math.hypot(me.x - W/2, me.y - H/2) > RR){ myFell = 1; burst(me.x, me.y, myId() ? COL.p2 : COL.p1, 30); }
   }
-  S.update = (dt, inp) => {
-    shake = Math.max(0, shake - dt*25);
+  S.update = (dt, inp, now) => {
+    shake = Math.max(0, shake - dt*25); hitT = Math.max(0, hitT - dt);
     for (let i=parts.length-1;i>=0;i--){ const p=parts[i]; p.life-=dt; if(p.life<=0){parts.splice(i,1);continue;} p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=Math.exp(-3*dt); p.vy*=Math.exp(-3*dt); }
-    if (curMd() !== 'play' || !other) return;
-    if (role === 'guest'){ const g = other.g; if (g && g.ph === 'play') bN += takeTap(); else takeTap(); return; }
-    const om = latestOtherMe(), gi = om && om.key === ep ? om : {t:0, u:0, d:0, b:seenB};
-    const gBoost = (gi.b|0) > seenB; seenB = Math.max(seenB, gi.b|0);
-    const myBoost = takeTap() > 0;
+    const g = role === 'host' ? null : (other && other.g);
+    ensureRound(role === 'host' ? rd : (g ? g.rd : undefined));
+    if (!me || curMd() !== 'play' || !other) return;
+    const phv = role === 'host' ? ph : g.ph;
+    move(dt, inp, now, phv === 'play');
+    const o = latestOtherMe();
+    if (o && o.key === ep*100 + curRd && o.f) otherFallT += dt;
+    if (role !== 'host') return;
+    const gf = o && o.key === ep*100 + rd && o.f ? 1 : 0;
     if (ph === 'count'){ cd -= dt; if (cd <= 0) ph = 'play'; }
-    else if (ph === 'play' || ph === 'end'){
-      if (ph === 'play'){
-        el += dt; ar = Math.max(ARMIN, AR0 - Math.max(0, el - 8)*4.5);
-        drive(cars[0], inp.turn, inp.up, inp.down, myBoost, dt);
-        drive(cars[1], gi.t, gi.u, gi.d, gBoost, dt);
-      }
-      const steps = 3;
-      for (let s=0; s<steps; s++) physics(dt/steps);
-      if (ph === 'play' && (cars[0].fall || cars[1].fall)){ ph = 'end'; timer = 2.2; }
-      if (ph === 'end'){
-        timer -= dt;
-        if (timer <= 0){
-          const f0 = !!cars[0].fall, f1 = !!cars[1].fall;
-          if (f0 !== f1) sc[f0 ? 1 : 0]++;
-          if (sc[0] >= to || sc[1] >= to){ md = 'over'; ph = 'over'; } else newRound();
-        }
+    else if (ph === 'play'){ fl = [myFell, gf]; if (fl[0] || fl[1]){ ph = 'end'; timer = 1.8; } }
+    else if (ph === 'end'){
+      timer -= dt;
+      if (timer <= 0){
+        if (fl[0] !== fl[1]) sc[fl[0] ? 1 : 0]++;
+        if (sc[0] >= to || sc[1] >= to){ md = 'over'; ph = 'over'; } else newRound();
       }
     }
   };
-  S.g = () => role === 'host' ? {rd, sc, ph, cd:r1(cd), ar:Math.round(ar),
-    c: cars.map(c => [r1(c.x), r1(c.y), Math.round(c.a*1000)/1000, Math.round(c.vx), Math.round(c.vy), r1(c.fall*100)/100, r1(c.bc), c.bt > 0 ? 1 : 0])} : null;
-  S.me = (inp) => role === 'guest' ? {key:ep, t:r1(lastInp.turn), u:r1(lastInp.up), d:r1(lastInp.down), b:bN} : null;
-  let lastInp = {turn:0, up:0, down:0};
-  const baseUpdate = S.update;
-  S.update = (dt, inp, now) => { lastInp = inp; baseUpdate(dt, inp, now); };
+  S.g = () => role === 'host' ? {rd, sc, ph, cd:r1(cd), fl} : null;
+  S.me = () => me ? {key: ep*100 + curRd, x:r1(me.x), y:r1(me.y), a:0, vx:Math.round(me.vx), vy:Math.round(me.vy), f:myFell} : null;
   S.result = () => {
     const s_ = role === 'host' ? sc : (other && other.g ? other.g.sc : [0,0]);
     return {w: s_[0] >= s_[1] ? 0 : 1, body:`<p class="results"><span><span class="c1">Orange</span> ${s_[0]} · ${s_[1]} <span class="c2">Teal</span></span></p>`};
   };
-  // the guest draws the host's state about 100ms behind, smoothed between updates
-  function view(now){
-    if (role === 'host') return {rd, sc, ph, cd, ar, c: cars.map(c => [c.x, c.y, c.a, c.vx, c.vy, c.fall, c.bc, c.bt > 0 ? 1 : 0])};
-    if (!other || !other.g || !other.g.c) return null;
-    const t = now - 100;
-    let a = null, b = null;
-    for (let i = buf.length-1; i >= 0; i--){ if (buf[i].t <= t){ a = buf[i]; b = buf[i+1] || null; break; } }
-    const latest = other.g;
-    if (!a || !a.p.g || !a.p.g.c || !b || !b.p.g || !b.p.g.c || a.p.g.rd !== b.p.g.rd) return latest;
-    const k = clamp((t - a.t)/((b.t - a.t)||1), 0, 1), A = a.p.g, B = b.p.g;
-    const c = B.c.map((cb, i) => { const ca = A.c[i]; let da = cb[2] - ca[2]; while (da > Math.PI) da -= Math.PI*2; while (da < -Math.PI) da += Math.PI*2;
-      return [ca[0] + (cb[0]-ca[0])*k, ca[1] + (cb[1]-ca[1])*k, ca[2] + da*k, cb[3], cb[4], cb[5], cb[6], cb[7]]; });
-    return {rd:latest.rd, sc:latest.sc, ph:latest.ph, cd:latest.cd, ar: A.ar + (B.ar - A.ar)*k, c};
-  }
-  function drawCar(c, id, mine){
+  function drawDisc(p, id, mine, fallFor){
     const col = id ? COL.p2 : COL.p1, dark = id ? COL.p2d : COL.p1d;
-    const sc_ = c[5] ? Math.max(0.15, 1 - c[5]*1.3) : 1;
-    ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(sc_, sc_); ctx.globalAlpha = c[5] ? Math.max(0.2, sc_) : 1;
-    if (c[7]){ ctx.fillStyle = 'rgba(242,201,76,.35)'; ctx.beginPath(); ctx.arc(-Math.cos(c[2])*26, -Math.sin(c[2])*26, CR*0.9, 0, Math.PI*2); ctx.fill(); }
-    ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.arc(5, 8, CR+4, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#1b1c20'; ctx.beginPath(); ctx.arc(0, 0, CR+4, 0, Math.PI*2); ctx.fill();
-    ctx.rotate(c[2]);
-    ctx.fillStyle = col; rr(ctx, -CR+4, -CR+6, CR*2-8, CR*2-12, 12); ctx.fill();
-    ctx.fillStyle = dark; ctx.beginPath(); ctx.arc(-4, 0, 11, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#f4efe4'; ctx.fillRect(CR-14, -10, 7, 20);
-    ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(-CR+8, -CR+9, CR*2-22, 4);
-    ctx.strokeStyle = '#ece7dc'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-4, 0); ctx.lineTo(-4, -CR-10); ctx.stroke();
+    const k = fallFor > 0 ? Math.max(0, 1 - fallFor*1.6) : 1;
+    if (k <= 0) return;
+    ctx.save(); ctx.globalAlpha = k; ctx.translate(p.x, p.y); ctx.scale(k, k);
+    ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.arc(6, 8, PR, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, 0, PR, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = dark; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(0, 0, PR - 11, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = dark; ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.arc(-6, -6, 7, 0, Math.PI*2); ctx.fill();
     ctx.restore();
-    if (mine && !c[5]){ ctx.fillStyle = col; ctx.font = `700 16px ${UI}`; ctx.textAlign = 'center'; ctx.fillText('YOU', c[0], c[1] - CR - 22); }
+    if (mine && k === 1){ ctx.fillStyle = col; ctx.font = `700 16px ${UI}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('YOU', p.x, p.y - PR - 10); }
   }
   S.draw = now => {
     ctx.setTransform(DPR,0,0,DPR,0,0);
     ctx.fillStyle = '#0a0b0d'; ctx.fillRect(0,0,CW,CH);
-    const v = view(now);
-    if (!v){ ctx.font = `600 24px ${UI}`; ctx.fillStyle = COL.dim; ctx.textAlign = 'center'; ctx.fillText('Loading arena…', CW/2, CH/2); return; }
-    if (v.rd !== curRd){ curRd = v.rd; lastFall = [0,0]; }
-    for (let i=0;i<2;i++){
-      if (!lastFall[i] && v.c[i][5]){ for (let n=0;n<30;n++){ const a = rand(0,Math.PI*2), sp = rand(60,300); parts.push({x:v.c[i][0], y:v.c[i][1], vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:rand(.4,1), col: i ? COL.p2 : COL.p1, r:rand(3,6)}); } }
-      lastFall[i] = v.c[i][5] ? 1 : 0;
-    }
+    const g = role === 'host' ? null : (other && other.g);
+    const v = role === 'host' ? {rd, sc, ph, cd, fl} : g;
+    if (!v || !me){ ctx.font = `600 24px ${UI}`; ctx.fillStyle = COL.dim; ctx.textAlign = 'center'; ctx.fillText('Loading ring…', CW/2, CH/2); return; }
     const TOP = 58, s = Math.min(CW/(W+40), (CH-TOP)/(H+HUD+10));
     const ox = (CW - W*s)/2, oy = TOP + (CH - TOP - (H+HUD)*s)/2;
+    view.s = s; view.x0 = ox; view.y0 = oy + HUD*s;
     const sx = shake ? rand(-shake,shake) : 0, sy = shake ? rand(-shake,shake) : 0;
     ctx.setTransform(DPR*s,0,0,DPR*s,DPR*(ox+sx),DPR*(oy+sy));
     ctx.textBaseline = 'alphabetic'; ctx.font = `400 46px ${DISP}`;
@@ -2037,38 +2026,32 @@ const Sumo = (() => {
     ctx.fillStyle = COL.p2; ctx.textAlign = 'right'; ctx.fillText(v.sc[1] + ' TEAL', W, 44);
     ctx.font = `600 18px ${UI}`; ctx.fillStyle = COL.dim; ctx.textAlign = 'center';
     const goalTo = role === 'host' ? to : (other && other.op ? other.op.sumoTo : to);
-    ctx.fillText(`FIRST TO ${goalTo}  ·  ROUND ${v.rd}`, W/2, 30);
-    const me_ = v.c[myId()], bc = me_ ? me_[6] : 0;
-    ctx.fillText(bc > 0 ? `BOOST RECHARGING ${bc.toFixed(1)}s` : 'BOOST READY', W/2, 54);
+    ctx.fillText(`FIRST TO ${goalTo}  ·  ROUND ${v.rd}`, W/2, 38);
     ctx.save(); ctx.translate(0, HUD);
     const cx = W/2, cy = H/2;
-    // shadow of the full-size platform, then the live platform
-    ctx.strokeStyle = 'rgba(236,231,220,.08)'; ctx.lineWidth = 3; ctx.setLineDash([10,12]);
-    ctx.beginPath(); ctx.arc(cx, cy, AR0, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
-    const grd = ctx.createRadialGradient(cx, cy - 40, 20, cx, cy, v.ar);
-    grd.addColorStop(0, '#3a3e46'); grd.addColorStop(1, '#2a2d33');
-    ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.beginPath(); ctx.arc(cx + 8, cy + 14, v.ar, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(cx, cy, v.ar, 0, Math.PI*2); ctx.fill();
-    const shrinking = v.ar < AR0 - 1;
-    ctx.strokeStyle = shrinking ? COL.warn : '#ece7dc'; ctx.lineWidth = 8;
-    ctx.beginPath(); ctx.arc(cx, cy, v.ar - 4, 0, Math.PI*2); ctx.stroke();
-    ctx.strokeStyle = 'rgba(236,231,220,.25)'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(cx - 80, cy - 22); ctx.lineTo(cx - 80, cy + 22); ctx.moveTo(cx + 80, cy - 22); ctx.lineTo(cx + 80, cy + 22); ctx.stroke();
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.arc(cx + 8, cy + 14, RR + 18, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#2a2d33'; ctx.beginPath(); ctx.arc(cx, cy, RR + 18, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#16303a'; ctx.beginPath(); ctx.arc(cx, cy, RR, 0, Math.PI*2); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, RR, 0, Math.PI*2); ctx.clip();
+    ctx.fillStyle = 'rgba(236,231,220,.07)';
+    for (let x = cx - RR + 20; x < cx + RR; x += 40) for (let y = cy - RR + 20; y < cy + RR; y += 40) ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+    ctx.fillStyle = 'rgba(255,138,42,.06)'; ctx.fillRect(0, 0, cx, H);
+    ctx.fillStyle = 'rgba(60,197,212,.06)'; ctx.fillRect(cx, 0, cx, H);
     ctx.restore();
-    ctx.save(); ctx.translate(0, HUD);
-    const order = [0,1].sort((a,b) => (v.c[b][5] ? 1 : 0) - (v.c[a][5] ? 1 : 0));
-    for (const i of order) drawCar(v.c[i], i, i === myId());
+    ctx.strokeStyle = '#ece7dc'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, RR - 3, 0, Math.PI*2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(236,231,220,.3)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, 60, 0, Math.PI*2); ctx.stroke();
+    const id = myId(), o = otherNow(now);
+    drawDisc(o || spawn(1-id), 1-id, false, o && o.f ? otherFallT : 0);
+    drawDisc(me, id, true, myFell ? fallT : 0);
     for (const p of parts){ ctx.globalAlpha = clamp(p.life,0,1); ctx.fillStyle = p.col; ctx.fillRect(p.x-p.r/2, p.y-p.r/2, p.r, p.r); }
     ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (v.ph === 'count'){
-      ctx.font = `400 72px ${DISP}`; ctx.fillStyle = COL.chalk; ctx.fillText('ROUND ' + v.rd, cx, cy - 170);
-      ctx.font = `400 96px ${DISP}`; ctx.fillText(String(Math.max(1, Math.ceil(v.cd))), cx, cy + 170);
+      ctx.font = `400 64px ${DISP}`; ctx.fillStyle = COL.chalk; ctx.fillText('ROUND ' + v.rd, cx, cy - RR - 4 + 120);
+      ctx.font = `400 90px ${DISP}`; ctx.fillText(String(Math.max(1, Math.ceil(v.cd))), cx, cy + 120);
     } else if (v.ph === 'end'){
-      const f0 = !!v.c[0][5], f1 = !!v.c[1][5];
-      ctx.font = `400 64px ${DISP}`; ctx.fillStyle = f0 !== f1 ? (f0 ? COL.p2 : COL.p1) : COL.chalk;
-      ctx.fillText(f0 !== f1 ? (f0 ? 'TEAL' : 'ORANGE') + ' HOLDS THE RING' : 'BOTH OUT', cx, cy - 170);
-    } else if (shrinking && v.ar > ARMIN + 2 && v.ar > AR0 - 30){
-      ctx.font = `600 24px ${UI}`; ctx.fillStyle = COL.warn; ctx.fillText('THE RING IS SHRINKING', cx, cy - v.ar - 26);
+      const f0 = !!v.fl[0], f1 = !!v.fl[1];
+      ctx.font = `400 60px ${DISP}`; ctx.fillStyle = f0 !== f1 ? (f0 ? COL.p2 : COL.p1) : COL.chalk;
+      ctx.fillText(f0 !== f1 ? (f0 ? 'TEAL' : 'ORANGE') + ' WINS THE ROUND' : 'BOTH OUT', cx, cy - 120);
     }
     ctx.restore(); ctx.textBaseline = 'alphabetic';
   };
