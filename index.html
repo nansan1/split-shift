@@ -72,7 +72,7 @@ button,select,input{font:inherit;color:inherit}
 
 <main class="hub" id="hub">
   <header class="mast">
-    <span class="label">Two devices, one game · version 2.4</span>
+    <span class="label">Two devices, one game · version 2.5</span>
     <h1><span class="a">Split</span> <span class="b">Shift</span> Link</h1>
     <p>One device hosts, the other joins with a four-digit code. Each player gets their own full screen, and every game starts with a how-to-play screen. No sign-in needed. Both devices just need this file open and an internet connection.</p>
   </header>
@@ -110,6 +110,7 @@ button,select,input{font:inherit;color:inherit}
       <h2>Connected</h2>
       <p>Waiting for the host to pick a game. It will open on this screen by itself.</p>
     </div>
+    <p class="status" id="startHint" hidden></p>
     <div class="bays" id="bays">
       <article class="bay">
         <svg viewBox="0 0 400 190" role="img" aria-label="Two tanks in a walled arena with a bouncing shot">
@@ -564,15 +565,22 @@ else {
 }
 }, 0);
 
-async function enterRoom(r, c){
+const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch(e){} } };
+const newCode = () => String(1000 + Math.floor(Math.random()*9000));
+async function enterRoom(r, c, tries){
   setStatus('<span class="dot wait"></span>' + (r === 'host' ? 'Opening a game…' : 'Looking for the host…'));
   try { nr = await makeLink(r, c); }
   catch(e){
-    if (r === 'host' && e.message === 'code-taken') return enterRoom(r, String(1000 + Math.floor(Math.random()*9000)));
+    if (r === 'host' && e.message === 'code-taken'){
+      // right after a reload the old copy of this code can take a moment to free up
+      if (c === store.get('sslink.host') && (tries|0) < 3){ await new Promise(res => setTimeout(res, 1500)); return enterRoom(r, c, (tries|0) + 1); }
+      return enterRoom(r, newCode());
+    }
     setStatus(`<span class="dot"></span><b>Couldn't connect.</b> ${esc(e.message)}`);
     return false;
   }
   setStatus('<span class="dot ok"></span>Ready.');
+  store.set(r === 'host' ? 'sslink.host' : 'sslink.join', c);
   role = r; code = c; buf = []; lastOtherPres = null; other = null; ep = 0; md = 'play';
   seenFire = 0; seenReq = 0; guestPeer = null;
   $('#secStart').hidden = true; $('#secLobby').hidden = false;
@@ -586,7 +594,7 @@ async function enterRoom(r, c){
 }
 $('#btnHost').addEventListener('click', async () => {
   $('#btnHost').disabled = true;
-  const c = String(1000 + Math.floor(Math.random()*9000));
+  const c = /^\d{4}$/.test(store.get('sslink.host')) ? store.get('sslink.host') : newCode();
   if (!(await enterRoom('host', c))) $('#btnHost').disabled = false;
 });
 let typed = '';
@@ -2079,6 +2087,9 @@ function lobbyTick(){
     ? '<span class="dot ok"></span><b>Other device connected.</b>'
     : `<span class="dot wait"></span>Waiting for the other device${role === 'host' ? ' to join with this code' : ' (host)'}…`;
   document.querySelectorAll('[data-play]').forEach(b => { b.disabled = !other; });
+  const hint = $('#startHint');
+  hint.hidden = role !== 'host' || !!other;
+  hint.innerHTML = `The Start buttons turn on when the other device joins with code <b>${esc(code)}</b>. If you just reloaded this page, an iPad that was already connected rejoins by itself within a few seconds. Otherwise, tap Leave on the iPad and enter the code again.`;
 }
 
 /* ---------- guest follows the host's scene ---------- */
@@ -2134,7 +2145,7 @@ function frame(t){
   pressed.clear();
   requestAnimationFrame(frame);
 }
-syncSegs(); renderCode();
+syncSegs(); { const j = store.get('sslink.join'); if (/^\d{4}$/.test(j)) typed = j; } renderCode();
 requestAnimationFrame(frame);
 }
 </script>
